@@ -18,6 +18,10 @@ The detail page SHALL show a main image with thumbnails and SHALL switch the mai
 - **WHEN** the user clicks the second thumbnail
 - **THEN** the main image changes to that image
 
+#### Scenario: Image text
+- **WHEN** the gallery is shown
+- **THEN** every image has a descriptive Dutch `alt` text and comes from `public/afbeeldingen/`
+
 #### Scenario: Missing image
 - **WHEN** an image fails to load
 - **THEN** a neutral placeholder is shown and the layout does not jump

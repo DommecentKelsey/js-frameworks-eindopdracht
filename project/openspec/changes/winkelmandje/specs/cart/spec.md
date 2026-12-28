@@ -57,3 +57,22 @@ The cart SHALL calculate subtotal, shipping and total as derived values.
 #### Scenario: Rounding
 - **WHEN** several lines are summed
 - **THEN** the total has no floating point artifacts such as 0.1 + 0.2 issues
+
+### Requirement: First payment
+The cart SHALL show the amount due now as the first month only, and SHALL show the chosen commitment and its discount as information.
+
+#### Scenario: First month
+- **WHEN** a box with "Two bags" and a 12 month commitment is in the cart
+- **THEN** the line shows "Eerste maand € 21,25" and the text "Looptijd 12 maanden, 15% korting"
+
+#### Scenario: Month to month
+- **WHEN** a box has the commitment "Maand tot maand"
+- **THEN** the line shows the full monthly price and no discount text
+
+#### Scenario: Extras once
+- **WHEN** a box contains extras
+- **THEN** the extras are added once to the first payment and are labelled as one-time
+
+#### Scenario: Extra as a product
+- **WHEN** an extra product such as the Pour-over dripper is in the cart
+- **THEN** it is shown as a one-time price without commitment text

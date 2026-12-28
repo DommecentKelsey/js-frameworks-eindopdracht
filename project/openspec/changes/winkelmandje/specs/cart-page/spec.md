@@ -10,6 +10,10 @@ The cart page SHALL list every cart line with name, chosen options, unit price, 
 ### Requirement: Summary
 The cart page SHALL show a summary with subtotal, shipping and total next to or below the lines.
 
+#### Scenario: Label of the total
+- **WHEN** the summary is shown
+- **THEN** the total is labelled as "Nu te betalen (eerste maand)"
+
 #### Scenario: Summary updates
 - **WHEN** the user changes a quantity
 - **THEN** the line total and the summary update immediately

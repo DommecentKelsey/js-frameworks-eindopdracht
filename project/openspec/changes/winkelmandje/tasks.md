@@ -12,6 +12,7 @@
 - [ ] 2.3 `CartSummary.vue` (props voor bedragen)
 
 ## 3. Pagina en koppeling
+- [ ] 3.0 Regel toont "Eerste maand" en de looptijd met korting als info
 - [ ] 3.1 Mandje-gedeelte van `WinkelmandjeView.vue`
 - [ ] 3.2 Lege staat met link naar het overzicht
 - [ ] 3.3 Aantal in `AppHeader`

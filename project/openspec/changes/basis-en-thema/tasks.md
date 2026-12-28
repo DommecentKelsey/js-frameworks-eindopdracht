@@ -15,7 +15,8 @@
 - [ ] 3.2 `AppHeader.vue` met logo, links, schakelaar en mandje-knop (met aantal)
 - [ ] 3.3 `AppFooter.vue` met alle kolommen uit het ontwerp
 - [ ] 3.4 `App.vue` met header, `RouterView` en footer
-- [ ] 3.5 Hamburgermenu op mobiel en tablet
+- [ ] 3.5 Hamburgermenu op mobiel en tablet: openen, sluiten na navigatie, Escape en `aria-expanded`
+- [ ] 3.6 Footerlinks naar nordhavncoffee.com in een nieuw tabblad, `mailto:` en `tel:` voor contact
 
 ## 4. Controle
 - [ ] 4.1 Nalopen op 360, 768 en 1440 px in licht en donker

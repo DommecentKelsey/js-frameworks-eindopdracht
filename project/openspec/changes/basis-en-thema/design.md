@@ -8,5 +8,8 @@
 - **Breekpunten:** 600 px en 1024 px. Mobile-first CSS met `min-width` media queries. Inhoud max 1280 px breed en gecentreerd.
 - **Iconen:** inline SVG-componenten die `currentColor` gebruiken, zodat ze meekleuren met het thema.
 
+- **Hamburgermenu:** een knop met `aria-expanded` en `aria-controls`. De open-staat is een `ref` in `AppHeader`. De route-wijziging en Escape sluiten het menu.
+- **Footerlinks:** statische lijst met externe urls naar nordhavncoffee.com. Geen eigen pagina's voor retourbeleid en dergelijke.
+
 ## Risico's
 - Flits van het verkeerde thema bij het laden. Oplossing: het thema zo vroeg mogelijk op `html` zetten in `main.js`.
