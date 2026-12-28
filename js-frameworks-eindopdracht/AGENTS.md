@@ -7,6 +7,7 @@ Kleine webshop voor de "Roast Roulette Coffee Box" (Nordhaven Roasters). Eindopd
 - Vite, Vue Router (`vue-router`), geen Pinia, geen UI-library, geen Tailwind.
 - Eigen CSS met CSS-variabelen. Stijl per component in `<style scoped>`, gedeelde tokens in `src/styles/`.
 - Geen extra libraries zonder eerst te vragen.
+- Iconen (kopje, ster, zon en maan, mandje, ...) zijn eigen inline SVG-componenten in `src/components/icons/`. Geen icon-library, ook niet `lucide-vue-next`.
 
 ## Commando's
 - `npm run dev`: dev-server
@@ -19,7 +20,7 @@ Kleine webshop voor de "Roast Roulette Coffee Box" (Nordhaven Roasters). Eindopd
 - `src/views/`: één view per route (overzicht, detail, winkelmandje en checkout, 404)
 - `src/composables/`: `useCart.js`, `useTheme.js`, ...
 - `src/router/index.js`: alle routes
-- `src/data/`: het JSON-bestand van de opdracht
+- `src/data/`: `dommecent_kelsey.json`, het JSON-bestand van de opdracht
 - `src/styles/`: tokens (kleuren, ruimte, afronding) en basisstijl
 
 ## Code conventies (zoals in de les)
@@ -52,7 +53,7 @@ Kleine webshop voor de "Roast Roulette Coffee Box" (Nordhaven Roasters). Eindopd
 - Bij fouten niet versturen en de focus op het eerste foute veld zetten.
 
 ## Data
-- Het JSON-bestand in `src/data/` is de bron en mag NOOIT aangepast worden. Alleen lezen.
+- `src/data/dommecent_kelsey.json` is de bron en mag NOOIT aangepast worden. Alleen lezen. Alles zit onder de sleutel `coffeeSubscriptionBox` (importeer het bestand en lees die sleutel uit).
 - Toon alle relevante velden: abonnementen, looptijden met korting, maling, roostergraad met voorraad, extra's, specificaties, highlights, verzending en reviews.
 - Keuzes (abonnement, looptijd, maling, roostergraad, extra's) zijn selecteerbaar en bepalen de prijs.
 
