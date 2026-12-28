@@ -1,0 +1,151 @@
+{
+  "coffeeSubscriptionBox": {
+    "planId": "CSB-12",
+    "planName": "Roast Roulette Coffee Box",
+    "provider": "Nordhaven Roasters",
+    "tagline": "A new origin at your door every month.",
+    "description": "A monthly delivery of freshly roasted specialty coffee from small farms around the world. Every box includes tasting notes, a story about the producer and brewing tips. Pause, skip or cancel whenever you like.",
+    "category": "Food & Drink > Subscriptions",
+    "startingPrice": 13.5,
+    "currency": "EUR",
+    "rating": 4.9,
+    "reviewCount": 2034,
+    "tags": [
+      "coffee",
+      "subscription",
+      "specialty",
+      "roasted",
+      "beans"
+    ],
+    "inStock": true,
+    "shipping": {
+      "cost": 0,
+      "days": 3,
+      "packaging": "Recyclable, letterbox size"
+    },
+    "subscriptionPlans": [
+      {
+        "id": "one",
+        "label": "One bag",
+        "bags": 1,
+        "gramsPerBag": 250,
+        "pricePerMonth": 13.5
+      },
+      {
+        "id": "two",
+        "label": "Two bags",
+        "bags": 2,
+        "gramsPerBag": 250,
+        "pricePerMonth": 25
+      },
+      {
+        "id": "four",
+        "label": "Four bags",
+        "bags": 4,
+        "gramsPerBag": 250,
+        "pricePerMonth": 46
+      }
+    ],
+    "commitments": [
+      {
+        "months": 1,
+        "discountPercent": 0,
+        "label": "Month to month"
+      },
+      {
+        "months": 3,
+        "discountPercent": 5,
+        "label": "3 months"
+      },
+      {
+        "months": 6,
+        "discountPercent": 10,
+        "label": "6 months"
+      },
+      {
+        "months": 12,
+        "discountPercent": 15,
+        "label": "12 months"
+      }
+    ],
+    "grindOptions": [
+      "Whole bean",
+      "Espresso",
+      "Filter",
+      "French press",
+      "Moka pot"
+    ],
+    "roastProfiles": [
+      {
+        "name": "Light",
+        "notes": [
+          "Floral",
+          "Citrus"
+        ],
+        "stock": 140
+      },
+      {
+        "name": "Medium",
+        "notes": [
+          "Caramel",
+          "Nutty"
+        ],
+        "stock": 260
+      },
+      {
+        "name": "Dark",
+        "notes": [
+          "Cocoa",
+          "Smoky"
+        ],
+        "stock": 95
+      }
+    ],
+    "extras": [
+      {
+        "name": "Pour-over dripper",
+        "price": 18
+      },
+      {
+        "name": "Tasting card set",
+        "price": 6
+      },
+      {
+        "name": "Decaf swap",
+        "price": 2
+      }
+    ],
+    "specifications": {
+      "bagSize": "250 g",
+      "roastedWithin": "7 days of shipping",
+      "origin": "Single origin",
+      "packaging": "Resealable valve bag",
+      "certification": "Fair trade",
+      "caffeine": "Regular or decaf",
+      "nextShipDate": "2026-12-20"
+    },
+    "highlights": [
+      "Roasted to order",
+      "Direct trade with farmers",
+      "Free shipping",
+      "Skip or cancel anytime"
+    ],
+    "imageHints": [
+      "coffee beans roasted closeup",
+      "coffee subscription box unboxing",
+      "pour over coffee brewing"
+    ],
+    "reviews": [
+      {
+        "user": "Verified subscriber",
+        "score": 5,
+        "text": "Every month a surprise, never a bad bag."
+      },
+      {
+        "user": "Verified subscriber",
+        "score": 5,
+        "text": "Easy to skip when I am on holiday."
+      }
+    ]
+  }
+}
