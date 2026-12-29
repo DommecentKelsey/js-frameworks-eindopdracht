@@ -711,6 +711,7 @@ function pad(number) {
 
 .roast__image {
   height: 14.375rem;
+  overflow: hidden;
   background: var(--white);
 }
 
@@ -1322,7 +1323,7 @@ function pad(number) {
 }
 
 .roast:hover .roast__image img {
-  transform: scale(1.06) rotate(-2deg);
+  transform: scale(1.04);
 }
 
 .roast__add {
