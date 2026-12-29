@@ -8,6 +8,7 @@ defineProps({
   type: { type: String, default: 'text' },
   placeholder: { type: String, default: '' },
   autocomplete: { type: String, default: 'off' },
+  required: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['update:modelValue'])
@@ -20,7 +21,9 @@ defineExpose({ focus: () => input.value?.focus() })
 
 <template>
   <div class="field">
-    <label class="field__label" :for="fieldId">{{ label }}</label>
+    <label class="field__label" :for="fieldId">
+      {{ label }}<span v-if="required" aria-hidden="true"> *</span>
+    </label>
     <input
       :id="fieldId"
       ref="input"
@@ -30,6 +33,7 @@ defineExpose({ focus: () => input.value?.focus() })
       :value="modelValue"
       :placeholder="placeholder"
       :autocomplete="autocomplete"
+      :aria-required="required ? 'true' : null"
       :aria-invalid="error ? 'true' : null"
       :aria-describedby="error ? `${fieldId}-error` : null"
       @input="emit('update:modelValue', $event.target.value)"
@@ -48,18 +52,21 @@ defineExpose({ focus: () => input.value?.focus() })
 }
 
 .field__label {
-  font-size: var(--font-size-sm);
-  line-height: var(--font-line-height-sm);
-  color: var(--color-text-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
 }
 
 .field__input {
   width: 100%;
-  height: 3rem;
-  padding: 0 var(--spacing-md);
-  background: var(--color-bg-surface);
-  border: var(--border-width-thin) solid var(--color-border-default);
-  border-radius: var(--radius-md);
+  height: 3.25rem;
+  padding: 0 var(--spacing-lg);
+  background: var(--color-bg-page);
+  border: var(--border-width-medium) solid var(--color-border-default);
+  border-radius: var(--radius-full);
   font-family: inherit;
   font-size: var(--font-size-md);
   line-height: var(--font-line-height-md);
@@ -70,25 +77,26 @@ defineExpose({ focus: () => input.value?.focus() })
   color: var(--color-text-secondary);
 }
 
-/* Randdikte 2px bij focus en fout zonder dat de layout verspringt */
 .field__input:focus {
   outline: none;
   border-color: var(--color-border-focus);
-  box-shadow: inset 0 0 0 var(--border-width-thin) var(--color-border-focus);
 }
 
 .field__input--error,
 .field__input--error:focus {
+  background: var(--color-status-error-soft);
   border-color: var(--color-status-error);
-  box-shadow: inset 0 0 0 var(--border-width-thin) var(--color-status-error);
+}
+
+.field__input--error:focus-visible {
+  outline: var(--border-width-medium) solid var(--color-border-focus);
+  outline-offset: 2px;
 }
 
 .field__error {
   margin: 0;
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--font-line-height-xs);
-  letter-spacing: 0.04em;
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-sm);
   color: var(--color-status-error);
 }
 </style>

@@ -12,7 +12,7 @@ const emit = defineEmits(['update-quantity', 'remove'])
 <template>
   <article class="cart-row">
     <div class="cart-row__photo">
-      <img v-if="item.image" class="cart-row__image" :src="item.image" :alt="item.name" />
+      <img v-if="item.image" class="cart-row__image" :src="item.image" alt="" />
     </div>
 
     <div class="cart-row__info">
@@ -28,7 +28,10 @@ const emit = defineEmits(['update-quantity', 'remove'])
       @update:model-value="emit('update-quantity', item.id, $event)"
     />
 
-    <p class="cart-row__price">{{ formatPrice(item.price * item.quantity) }}</p>
+    <p class="cart-row__price">
+      {{ formatPrice(item.price * item.quantity)
+      }}<template v-if="item.recurring"> / maand</template>
+    </p>
   </article>
 </template>
 
@@ -38,10 +41,6 @@ const emit = defineEmits(['update-quantity', 'remove'])
   grid-template-columns: auto 1fr;
   align-items: center;
   gap: var(--spacing-md);
-  padding: var(--spacing-md);
-  background: var(--color-bg-surface);
-  border: var(--border-width-thin) solid var(--color-border-default);
-  border-radius: var(--radius-lg);
   font-family: var(--font-family-body);
 }
 
@@ -49,7 +48,7 @@ const emit = defineEmits(['update-quantity', 'remove'])
   width: 5rem;
   height: 5rem;
   overflow: hidden;
-  background: var(--color-card-sand);
+  background: var(--white);
   border-radius: var(--radius-md);
 }
 
@@ -57,7 +56,7 @@ const emit = defineEmits(['update-quantity', 'remove'])
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .cart-row__info {
@@ -125,7 +124,11 @@ const emit = defineEmits(['update-quantity', 'remove'])
   .cart-row {
     grid-template-columns: auto 1fr auto auto;
     gap: var(--spacing-lg);
-    padding: var(--spacing-lg);
+  }
+
+  .cart-row__photo {
+    width: 6.5rem;
+    height: 6.5rem;
   }
 }
 </style>
