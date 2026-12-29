@@ -80,6 +80,9 @@ const categoryOptions = computed(() => [
   },
 ])
 
+// Abonnementen staan altijd vóór de extra's, daarbinnen geldt de gekozen sortering
+const CATEGORY_ORDER = ['subscription', 'extra']
+
 // Nieuwe lijst en kopie vóór het sorteren: de brondata blijft ongewijzigd
 const filteredProducts = computed(() => {
   const matches = products.filter(
@@ -87,7 +90,11 @@ const filteredProducts = computed(() => {
       (category.value === 'all' || product.category === category.value) &&
       product.price <= maxPrice.value,
   )
-  return [...matches].sort(comparators[sort.value])
+  return [...matches].sort(
+    (a, b) =>
+      CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category) ||
+      comparators[sort.value](a, b),
+  )
 })
 
 const hasActiveFilters = computed(
