@@ -19,11 +19,11 @@ function saveTheme(value) {
   try {
     localStorage.setItem(STORAGE_KEY, value)
   } catch {
-    // Opslag niet beschikbaar: het thema werkt nog, het wordt alleen niet onthouden.
+    // Storage unavailable: the theme still works, it is just not remembered.
   }
 }
 
-// Gedeelde state: alle componenten gebruiken dezelfde ref.
+// Shared state: every component uses the same ref.
 const theme = ref(readSavedTheme() ?? readSystemTheme())
 
 document.documentElement.dataset.theme = theme.value

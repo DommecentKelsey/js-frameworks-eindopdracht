@@ -5,7 +5,7 @@ const props = defineProps({
   modelValue: {
     type: String,
     default: 'light',
-    validator: (waarde) => ['light', 'dark'].includes(waarde),
+    validator: (value) => ['light', 'dark'].includes(value),
   },
 })
 
@@ -21,16 +21,16 @@ function toggle() {
 
 <template>
   <button
-    class="schakelaar"
+    class="toggle"
     type="button"
     role="switch"
     aria-label="Donkere modus"
     :aria-checked="isDark"
     @click="toggle"
   >
-    <span class="schakelaar__spoor" :class="{ 'schakelaar__spoor--donker': isDark }">
+    <span class="toggle__track" :class="{ 'toggle__track--dark': isDark }">
       <svg
-        class="schakelaar__knop"
+        class="toggle__knob"
         width="22"
         height="22"
         viewBox="0 0 22 22"
@@ -54,7 +54,7 @@ function toggle() {
 </template>
 
 <style scoped>
-.schakelaar {
+.toggle {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -66,7 +66,7 @@ function toggle() {
   cursor: pointer;
 }
 
-.schakelaar__spoor {
+.toggle__track {
   position: relative;
   width: 3.5rem;
   height: 1.875rem;
@@ -76,19 +76,19 @@ function toggle() {
   color: var(--color-brand-accent);
 }
 
-.schakelaar__knop {
+.toggle__knob {
   position: absolute;
   top: calc(0.25rem - var(--border-width-thin));
   left: calc(0.25rem - var(--border-width-thin));
   transition: transform 0.2s ease;
 }
 
-.schakelaar__spoor--donker .schakelaar__knop {
+.toggle__track--dark .toggle__knob {
   transform: translateX(1.625rem);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .schakelaar__knop {
+  .toggle__knob {
     transition: none;
   }
 }

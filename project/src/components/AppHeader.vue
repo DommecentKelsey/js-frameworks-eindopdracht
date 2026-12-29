@@ -1,8 +1,8 @@
 <script setup>
 import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import IconKoffiekopje from './icons/IconKoffiekopje.vue'
-import IconMandje from './icons/IconMandje.vue'
+import IconCoffeeCup from './icons/IconCoffeeCup.vue'
+import IconCart from './icons/IconCart.vue'
 import IconMenu from './icons/IconMenu.vue'
 import ThemeToggle from './ThemeToggle.vue'
 import useTheme from '../composables/useTheme'
@@ -35,33 +35,33 @@ function closeMenuWithEscape() {
         aria-label="Roast Roulette, naar het overzicht"
         @click="closeMenu"
       >
-        <IconKoffiekopje class="logo__icoon" />
-        <span class="logo__naam">Roast Roulette</span>
+        <IconCoffeeCup class="logo__icon" />
+        <span class="logo__name">Roast Roulette</span>
       </RouterLink>
 
-      <nav id="hoofdmenu" class="menu" :class="{ 'menu--open': menuOpen }" aria-label="Hoofdmenu">
+      <nav id="main-menu" class="menu" :class="{ 'menu--open': menuOpen }" aria-label="Hoofdmenu">
         <RouterLink to="/" class="menu__link" @click="closeMenu">Shop</RouterLink>
         <RouterLink to="/winkelmandje" class="menu__link" @click="closeMenu">
           Winkelmandje
         </RouterLink>
       </nav>
 
-      <div class="acties">
+      <div class="actions">
         <ThemeToggle :model-value="theme" @update:model-value="toggleTheme" />
         <RouterLink
           to="/winkelmandje"
-          class="mandje-knop"
+          class="cart-button"
           aria-label="Mijn mandje"
           @click="closeMenu"
         >
-          <span class="mandje-knop__tekst">Mijn mandje</span>
-          <IconMandje class="mandje-knop__icoon" />
+          <span class="cart-button__text">Mijn mandje</span>
+          <IconCart class="cart-button__icon" />
         </RouterLink>
         <button
           ref="menuButton"
-          class="menu-knop"
+          class="menu-button"
           type="button"
-          aria-controls="hoofdmenu"
+          aria-controls="main-menu"
           :aria-expanded="menuOpen"
           :aria-label="menuOpen ? 'Sluit het menu' : 'Open het menu'"
           @click="toggleMenu"
@@ -102,19 +102,19 @@ function closeMenuWithEscape() {
   text-decoration: none;
 }
 
-.logo__icoon {
+.logo__icon {
   width: 2rem;
   height: 2rem;
 }
 
-.logo__naam {
+.logo__name {
   font-family: var(--font-family-heading);
   font-size: 1.35rem;
   line-height: 1.15;
   white-space: nowrap;
 }
 
-/* Links: op mobiel een uitklapmenu */
+/* Links: dropdown menu on mobile */
 .menu {
   display: none;
   position: absolute;
@@ -153,14 +153,14 @@ function closeMenuWithEscape() {
   text-underline-offset: 0.4em;
 }
 
-/* Knoppen rechts */
-.acties {
+/* Buttons on the right */
+.actions {
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
 }
 
-.mandje-knop {
+.cart-button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -172,11 +172,11 @@ function closeMenuWithEscape() {
   text-decoration: none;
 }
 
-.mandje-knop__tekst {
+.cart-button__text {
   display: none;
 }
 
-.menu-knop {
+.menu-button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -189,7 +189,7 @@ function closeMenuWithEscape() {
   cursor: pointer;
 }
 
-/* Vanaf 1024 px: links in de balk, geen menuknop */
+/* From 1024px: links in the bar, no menu button */
 @media (min-width: 64rem) {
   .app-header {
     padding: var(--spacing-md) var(--spacing-3xl);
@@ -200,12 +200,12 @@ function closeMenuWithEscape() {
     gap: 0.625rem;
   }
 
-  .logo__icoon {
+  .logo__icon {
     width: 3.5rem;
     height: 3.5rem;
   }
 
-  .logo__naam {
+  .logo__name {
     font-size: 2.375rem;
     line-height: 2.75rem;
   }
@@ -220,13 +220,13 @@ function closeMenuWithEscape() {
     border: 0;
   }
 
-  .mandje-knop {
+  .cart-button {
     gap: var(--spacing-sm);
     width: auto;
     padding: 0 var(--spacing-md);
   }
 
-  .mandje-knop__tekst {
+  .cart-button__text {
     display: inline;
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-medium);
@@ -234,11 +234,11 @@ function closeMenuWithEscape() {
     letter-spacing: 0.04em;
   }
 
-  .mandje-knop__icoon {
+  .cart-button__icon {
     display: none;
   }
 
-  .menu-knop {
+  .menu-button {
     display: none;
   }
 }
