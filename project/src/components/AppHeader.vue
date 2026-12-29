@@ -4,7 +4,10 @@ import { RouterLink } from 'vue-router'
 import IconKoffiekopje from './icons/IconKoffiekopje.vue'
 import IconMandje from './icons/IconMandje.vue'
 import IconMenu from './icons/IconMenu.vue'
+import ThemeToggle from './ThemeToggle.vue'
+import useTheme from '../composables/useTheme'
 
+const { theme, toggleTheme } = useTheme()
 const menuOpen = ref(false)
 const menuButton = ref(null)
 
@@ -44,6 +47,7 @@ function closeMenuWithEscape() {
       </nav>
 
       <div class="acties">
+        <ThemeToggle :model-value="theme" @update:model-value="toggleTheme" />
         <RouterLink
           to="/winkelmandje"
           class="mandje-knop"
