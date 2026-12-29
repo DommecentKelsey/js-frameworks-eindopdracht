@@ -6,8 +6,10 @@ import IconCart from './icons/IconCart.vue'
 import IconMenu from './icons/IconMenu.vue'
 import ThemeToggle from './ThemeToggle.vue'
 import useTheme from '../composables/useTheme'
+import useCart from '../composables/useCart'
 
 const { theme, toggleTheme } = useTheme()
+const { itemCount } = useCart()
 const menuOpen = ref(false)
 const menuButton = ref(null)
 
@@ -51,11 +53,14 @@ function closeMenuWithEscape() {
         <RouterLink
           to="/winkelmandje"
           class="cart-button"
-          aria-label="Mijn mandje"
+          :aria-label="itemCount ? `Mijn mandje, ${itemCount} items` : 'Mijn mandje'"
           @click="closeMenu"
         >
           <span class="cart-button__text">Mijn mandje</span>
           <IconCart class="cart-button__icon" />
+          <span v-if="itemCount" :key="itemCount" class="cart-button__count" aria-hidden="true">{{
+            itemCount
+          }}</span>
         </RouterLink>
         <button
           ref="menuButton"
@@ -161,6 +166,7 @@ function closeMenuWithEscape() {
 }
 
 .cart-button {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -170,6 +176,29 @@ function closeMenuWithEscape() {
   border-radius: var(--radius-full);
   color: var(--color-text-inverse);
   text-decoration: none;
+}
+
+@keyframes count-bump {
+  50% {
+    transform: scale(1.5);
+  }
+}
+
+.cart-button__count {
+  animation: count-bump 300ms ease-out;
+  position: absolute;
+  top: calc(-1 * var(--spacing-xs));
+  right: calc(-1 * var(--spacing-xs));
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 var(--spacing-xs);
+  background: var(--color-brand-accent);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25rem;
+  text-align: center;
+  color: var(--color-text-inverse);
 }
 
 .cart-button__text {

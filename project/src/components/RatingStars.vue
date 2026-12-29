@@ -4,6 +4,7 @@ import { computed } from 'vue'
 const props = defineProps({
   score: { type: Number, required: true },
   reviewCount: { type: Number, default: null },
+  showScore: { type: Boolean, default: true },
 })
 
 const MAX_SCORE = 5
@@ -29,7 +30,7 @@ const formattedCount = computed(() => props.reviewCount?.toLocaleString('nl-BE')
         </svg>
       </span>
     </span>
-    <span class="rating__score">{{ formattedScore }}</span>
+    <span v-if="showScore" class="rating__score">{{ formattedScore }}</span>
     <span v-if="reviewCount !== null" class="rating__count">
       ({{ formattedCount }} beoordelingen)
     </span>
