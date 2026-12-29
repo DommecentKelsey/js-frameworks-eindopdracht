@@ -2,11 +2,17 @@
 defineProps({
   label: { type: String, required: true },
   value: { type: String, required: true },
+  // Gekleurde variant (caramel, green of sand) zoals op de detailpagina
+  tone: {
+    type: String,
+    default: '',
+    validator: (value) => ['', 'caramel', 'green', 'sand'].includes(value),
+  },
 })
 </script>
 
 <template>
-  <dl class="spec-card">
+  <dl class="spec-card" :class="tone && `spec-card--${tone}`">
     <dt class="spec-card__label">{{ label }}</dt>
     <dd class="spec-card__value">{{ value }}</dd>
   </dl>
@@ -39,5 +45,32 @@ defineProps({
   font-weight: var(--font-weight-bold);
   line-height: var(--font-line-height-lg);
   color: var(--color-text-primary);
+}
+
+.spec-card--caramel {
+  background: var(--color-card-caramel);
+}
+
+.spec-card--green {
+  background: var(--color-card-green);
+}
+
+.spec-card--sand {
+  background: var(--color-card-sand);
+}
+
+.spec-card--caramel .spec-card__label,
+.spec-card--green .spec-card__label,
+.spec-card--sand .spec-card__label {
+  color: var(--color-text-secondary);
+}
+
+.spec-card--caramel .spec-card__value,
+.spec-card--green .spec-card__value,
+.spec-card--sand .spec-card__value {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-line-height-xl);
 }
 </style>

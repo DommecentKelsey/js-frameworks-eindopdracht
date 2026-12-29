@@ -1,15 +1,32 @@
 <script setup>
 import { useId } from 'vue'
 
-defineProps({
+const props = defineProps({
   legend: { type: String, required: true },
   options: { type: Array, required: true },
-  modelValue: { type: [String, Number], default: null },
+  // Eén keuze: een waarde. Meerdere keuzes (multiple): een lijst met waarden.
+  modelValue: { type: [String, Number, Array], default: null },
+  multiple: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['update:modelValue'])
 
 const groupName = useId()
+
+function isSelected(value) {
+  return props.multiple ? props.modelValue.includes(value) : props.modelValue === value
+}
+
+function choose(value) {
+  if (!props.multiple) {
+    emit('update:modelValue', value)
+    return
+  }
+  const next = isSelected(value)
+    ? props.modelValue.filter((item) => item !== value)
+    : [...props.modelValue, value]
+  emit('update:modelValue', next)
+}
 </script>
 
 <template>
@@ -19,11 +36,11 @@ const groupName = useId()
       <label v-for="option in options" :key="option.value" class="option">
         <input
           class="option__input"
-          type="radio"
+          :type="multiple ? 'checkbox' : 'radio'"
           :name="groupName"
           :value="option.value"
-          :checked="option.value === modelValue"
-          @change="emit('update:modelValue', option.value)"
+          :checked="isSelected(option.value)"
+          @change="choose(option.value)"
         />
         <span class="option__box">
           <span class="option__label">{{ option.label }}</span>
