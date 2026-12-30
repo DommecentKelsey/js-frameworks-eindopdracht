@@ -1,15 +1,32 @@
 <script setup>
 import { useId } from 'vue'
 
-defineProps({
+const props = defineProps({
   legend: { type: String, required: true },
   options: { type: Array, required: true },
-  modelValue: { type: [String, Number], default: null },
+  // Eén keuze: een waarde. Meerdere keuzes (multiple): een lijst met waarden.
+  modelValue: { type: [String, Number, Array], default: null },
+  multiple: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['update:modelValue'])
 
 const groupName = useId()
+
+function isSelected(value) {
+  return props.multiple ? props.modelValue.includes(value) : props.modelValue === value
+}
+
+function choose(value) {
+  if (!props.multiple) {
+    emit('update:modelValue', value)
+    return
+  }
+  const next = isSelected(value)
+    ? props.modelValue.filter((item) => item !== value)
+    : [...props.modelValue, value]
+  emit('update:modelValue', next)
+}
 </script>
 
 <template>
@@ -19,11 +36,12 @@ const groupName = useId()
       <label v-for="option in options" :key="option.value" class="option">
         <input
           class="option__input"
-          type="radio"
+          :type="multiple ? 'checkbox' : 'radio'"
           :name="groupName"
           :value="option.value"
-          :checked="option.value === modelValue"
-          @change="emit('update:modelValue', option.value)"
+          :checked="isSelected(option.value)"
+          :disabled="option.disabled"
+          @change="choose(option.value)"
         />
         <span class="option__box">
           <span class="option__label">{{ option.label }}</span>
@@ -59,8 +77,12 @@ const groupName = useId()
 }
 
 .option {
-  display: block;
+  display: flex;
   cursor: pointer;
+}
+
+.option:has(:disabled) {
+  cursor: not-allowed;
 }
 
 /* Het echte radiovakje blijft bereikbaar voor toetsenbord en schermlezer */
@@ -75,14 +97,17 @@ const groupName = useId()
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: var(--spacing-xs);
+  box-sizing: border-box;
   min-height: var(--layout-touch-min);
+  max-inline-size: 9rem;
   padding: var(--spacing-sm) var(--spacing-md);
+  text-align: center;
   background: var(--color-bg-surface);
   border: var(--border-width-medium) solid var(--color-border-default);
   border-radius: var(--radius-md);
   font-family: var(--font-family-body);
-  white-space: nowrap;
 }
 
 .option__label {
@@ -111,6 +136,11 @@ const groupName = useId()
 
 .option__input:checked + .option__box .option__sub {
   color: var(--color-brand-accent-soft);
+}
+
+.option__input:disabled + .option__box {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .option__input:focus-visible + .option__box {

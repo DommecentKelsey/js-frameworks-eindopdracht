@@ -1,15 +1,16 @@
 <script setup>
+import { RouterLink } from 'vue-router'
 import { formatPrice } from '../utils/format'
 
 defineProps({
-  firstMonth: { type: Number, required: true },
+  subtotal: { type: Number, required: true },
   shippingCost: { type: Number, default: 0 },
   total: { type: Number, required: true },
-  commitmentText: { type: String, default: '' },
-  disabled: { type: Boolean, default: false },
+  note: { type: String, default: '' },
+  // Id van het formulier dat de knop verstuurt
+  formId: { type: String, required: true },
+  blocked: { type: Boolean, default: false },
 })
-
-const emit = defineEmits(['checkout'])
 </script>
 
 <template>
@@ -18,8 +19,8 @@ const emit = defineEmits(['checkout'])
 
     <dl class="summary__rows">
       <div class="summary__row">
-        <dt>Eerste maand</dt>
-        <dd>{{ formatPrice(firstMonth) }}</dd>
+        <dt>Subtotaal</dt>
+        <dd>{{ formatPrice(subtotal) }}</dd>
       </div>
       <div class="summary__row">
         <dt>Verzending</dt>
@@ -31,11 +32,15 @@ const emit = defineEmits(['checkout'])
       </div>
     </dl>
 
-    <p v-if="commitmentText" class="summary__note">{{ commitmentText }}</p>
+    <p v-if="note" class="summary__note">{{ note }}</p>
 
-    <button class="summary__button" type="button" :disabled="disabled" @click="emit('checkout')">
-      Naar afrekenen
-    </button>
+    <button class="summary__button" type="submit" :form="formId">Afrekenen</button>
+    <p v-if="blocked" class="summary__blocked" role="status">
+      Verzenden geblokkeerd tot alle velden kloppen.
+    </p>
+    <RouterLink class="summary__link" :to="{ name: 'overview', hash: '#shop' }">
+      Verder winkelen
+    </RouterLink>
   </section>
 </template>
 
@@ -45,11 +50,10 @@ const emit = defineEmits(['checkout'])
   flex-direction: column;
   gap: var(--spacing-md);
   padding: var(--spacing-lg);
-  background: var(--color-bg-surface);
-  border: var(--border-width-thin) solid var(--color-border-default);
+  background: var(--color-bg-inverse);
   border-radius: var(--radius-lg);
   font-family: var(--font-family-body);
-  color: var(--color-text-primary);
+  color: var(--color-text-on-dark);
 }
 
 .summary__title {
@@ -69,52 +73,76 @@ const emit = defineEmits(['checkout'])
 
 .summary__row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--spacing-md);
-  font-size: var(--font-size-md);
   line-height: var(--font-line-height-md);
 }
 
 .summary__row dd {
   margin: 0;
+  white-space: nowrap;
 }
 
 .summary__row--total {
+  flex-direction: column;
+  gap: var(--spacing-xs);
   padding-top: var(--spacing-md);
-  border-top: var(--border-width-thin) solid var(--color-border-default);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--font-line-height-sm);
+  border-top: var(--border-width-thin) solid var(--color-footer-bg);
 }
 
-.summary__note {
+.summary__row--total dt {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-lg);
+}
+
+.summary__row--total dd {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-3xl);
+  line-height: var(--font-line-height-2xl);
+}
+
+.summary__note,
+.summary__blocked {
   margin: 0;
   font-size: var(--font-size-sm);
   line-height: var(--font-line-height-sm);
-  color: var(--color-text-secondary);
+}
+
+.summary__blocked {
+  text-align: center;
 }
 
 .summary__button {
   min-height: var(--layout-touch-min);
   padding: var(--spacing-md) var(--spacing-lg);
-  background: var(--color-brand-primary);
+  background: var(--color-brand-accent);
   border: none;
   border-radius: var(--radius-full);
   font-family: inherit;
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-bold);
   line-height: var(--font-line-height-sm);
-  color: var(--color-text-inverse);
+  color: var(--color-bg-inverse);
   cursor: pointer;
+  transition: transform 200ms;
 }
 
-.summary__button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.summary__button:hover {
+  transform: translateY(-2px);
 }
 
-.summary__button:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: 2px;
+.summary__link {
+  align-self: center;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-sm);
+  color: inherit;
+}
+
+@media (min-width: 37.5rem) {
+  .summary {
+    padding: var(--spacing-xl);
+  }
 }
 </style>
