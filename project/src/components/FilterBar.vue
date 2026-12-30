@@ -57,4 +57,11 @@ const emit = defineEmits(['select'])
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: 2px;
 }
+
+/* Mobiel en tablet (onder 1024px): tekst gecentreerd */
+@media (max-width: 63.9375rem) {
+  .filter-bar {
+    justify-content: center;
+  }
+}
 </style>

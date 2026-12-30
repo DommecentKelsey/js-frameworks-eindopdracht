@@ -44,4 +44,12 @@ defineProps({
   letter-spacing: 0.04em;
   color: var(--color-text-secondary);
 }
+
+/* Mobiel en tablet (onder 1024px): tekst gecentreerd */
+@media (max-width: 63.9375rem) {
+  .review {
+    align-items: center;
+    text-align: center;
+  }
+}
 </style>

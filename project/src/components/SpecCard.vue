@@ -73,4 +73,11 @@ defineProps({
   font-weight: var(--font-weight-regular);
   line-height: var(--font-line-height-xl);
 }
+
+/* Mobiel en tablet (onder 1024px): tekst gecentreerd */
+@media (max-width: 63.9375rem) {
+  .spec-card {
+    text-align: center;
+  }
+}
 </style>

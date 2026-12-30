@@ -96,4 +96,11 @@ defineProps({
     line-height: var(--font-line-height-lg);
   }
 }
+
+/* Mobiel (onder 600px): tekst gecentreerd */
+@media (max-width: 37.4375rem) {
+  .hero__text {
+    text-align: center;
+  }
+}
 </style>

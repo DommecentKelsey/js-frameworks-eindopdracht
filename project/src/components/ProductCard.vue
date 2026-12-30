@@ -226,4 +226,16 @@ function imageAlt(index) {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* Mobiel en tablet (onder 1024px): tekst gecentreerd */
+@media (max-width: 63.9375rem) {
+  .card {
+    text-align: center;
+  }
+
+  .card__footer {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
 </style>
