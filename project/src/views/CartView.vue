@@ -224,6 +224,18 @@ function placeOrder(customer) {
   margin: 0;
 }
 
+@media (max-width: 37.4375rem) {
+  .confirmation > h2,
+  .confirmation > p {
+    width: 100%;
+    text-align: center;
+  }
+
+  .confirmation > a {
+    align-self: center;
+  }
+}
+
 .confirmation__lines {
   display: flex;
   flex-direction: column;
@@ -308,6 +320,13 @@ function placeOrder(customer) {
     align-items: start;
     gap: var(--spacing-xl);
     padding-block: var(--spacing-2xl);
+  }
+}
+
+/* Mobiel en tablet (onder 1024px): tekst gecentreerd */
+@media (max-width: 63.9375rem) {
+  .side__labels {
+    justify-content: center;
   }
 }
 </style>
