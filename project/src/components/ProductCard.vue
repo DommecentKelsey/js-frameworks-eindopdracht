@@ -183,6 +183,7 @@ function imageAlt(index) {
 .card__footer {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--spacing-md);
   margin-top: auto;
@@ -209,6 +210,7 @@ function imageAlt(index) {
   z-index: 1;
   min-height: var(--layout-touch-min);
   padding: var(--spacing-md) var(--spacing-lg);
+  white-space: nowrap;
   background: none;
   border: var(--border-width-medium) solid var(--color-brand-primary);
   border-radius: var(--radius-full);

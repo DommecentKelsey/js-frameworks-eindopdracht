@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import LabelPill from '../components/LabelPill.vue'
 import OptionPicker from '../components/OptionPicker.vue'
+import QuantityStepper from '../components/QuantityStepper.vue'
 import RatingStars from '../components/RatingStars.vue'
 import ReviewCard from '../components/ReviewCard.vue'
 import SpecCard from '../components/SpecCard.vue'
@@ -81,6 +82,10 @@ function discountedPrice(price) {
 
 const monthlyPrice = computed(() => discountedPrice(plan.value.price))
 
+const MAX_QUANTITY = 10
+const quantity = ref(1)
+const monthlyTotal = computed(() => Math.round(monthlyPrice.value * quantity.value * 100) / 100)
+
 const planOptions = computed(() =>
   subscriptions.map((subscription) => ({
     value: subscription.id,
@@ -141,14 +146,12 @@ function addToCart() {
   const { title, discountPercent } = commitment.value
   const commitmentText = discountPercent ? `Looptijd ${title}, ${discountPercent}% korting` : title
   const details = [roast.value.name, grindLabel.value, commitmentText].join(' · ')
-  add(
-    {
-      ...plan.value,
-      discountPercent: commitment.value.discountPercent,
-      images: [roast.value.image],
-    },
-    details,
-  )
+  const boxLine = {
+    ...plan.value,
+    discountPercent: commitment.value.discountPercent,
+    images: [roast.value.image],
+  }
+  for (let count = 0; count < quantity.value; count++) add(boxLine, details)
   selectedExtras.value.forEach((id) => add(findProduct(id)))
 
   added.value = true
@@ -239,6 +242,13 @@ onBeforeUnmount(() => clearTimeout(addedTimer))
         />
 
         <div class="action">
+          <div class="action__summary">
+            <QuantityStepper v-model="quantity" :max="MAX_QUANTITY" />
+            <p class="action__total">
+              <span class="action__total-label">Totaal</span>
+              {{ formatPrice(monthlyTotal) }} / maand
+            </p>
+          </div>
           <button class="action__button" type="button" :disabled="!inStock" @click="addToCart">
             {{ added ? 'Toegevoegd aan je mandje ✓' : 'Voeg toe aan winkelmandje' }}
           </button>
@@ -347,6 +357,13 @@ onBeforeUnmount(() => clearTimeout(addedTimer))
   padding-block: var(--spacing-xl);
 }
 
+@media (min-width: 37.5rem) {
+  .product {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
 @media (min-width: 64rem) {
   .product {
     grid-template-columns: 37.5rem 1fr;
@@ -362,7 +379,7 @@ onBeforeUnmount(() => clearTimeout(addedTimer))
   min-width: 0;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 37.5rem) {
   .gallery {
     position: sticky;
     top: var(--spacing-lg);
@@ -546,6 +563,57 @@ onBeforeUnmount(() => clearTimeout(addedTimer))
   color: var(--color-brand-accent);
 }
 
+/* Mobiel en tablet: aantal en totaal in een eigen blok boven de knop */
+.action__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.action__total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin: 0 0 0 auto;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-lg);
+  color: var(--color-brand-primary);
+}
+
+.action__total-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 63.9375rem) {
+  .action {
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--color-bg-subtle);
+    border-radius: var(--radius-lg);
+  }
+
+  .action .action__button {
+    background: var(--color-brand-accent);
+    color: var(--color-bg-inverse);
+  }
+
+  .action .info__note {
+    text-align: center;
+  }
+}
+
+@media (min-width: 64rem) {
+  .action__summary {
+    display: none;
+  }
+}
+
 .action__button {
   min-height: var(--layout-touch-min);
   padding: var(--spacing-md) var(--spacing-lg);
@@ -623,19 +691,24 @@ onBeforeUnmount(() => clearTimeout(addedTimer))
 
 .cards > li > * {
   flex: 1;
+  min-width: 0;
 }
 
 @media (min-width: 37.5rem) {
   .cards {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cards--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards > li > * {
+    overflow-wrap: break-word;
   }
 }
 
 @media (min-width: 64rem) {
-  .cards {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
   .cards--four {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -706,7 +779,7 @@ onBeforeUnmount(() => clearTimeout(addedTimer))
   list-style: none;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 37.5rem) {
   .reviews__row {
     grid-template-columns: repeat(2, 1fr);
   }

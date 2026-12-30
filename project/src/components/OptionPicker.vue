@@ -147,4 +147,21 @@ function choose(value) {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: 2px;
 }
+
+/* Tablet: smalle kolom, dus twee gelijke kolommen en een oneven laatste keuze over de volle breedte */
+@media (min-width: 37.5rem) and (max-width: 63.9375rem) {
+  .picker__options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .option__box {
+    max-inline-size: none;
+    width: 100%;
+  }
+
+  .option:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
 </style>

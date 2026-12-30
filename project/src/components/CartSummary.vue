@@ -92,7 +92,7 @@ defineProps({
 }
 
 .summary__row--total dt {
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
   line-height: var(--font-line-height-lg);
 }
@@ -143,6 +143,12 @@ defineProps({
 @media (min-width: 37.5rem) {
   .summary {
     padding: var(--spacing-xl);
+  }
+}
+
+@media (min-width: 64rem) {
+  .summary__row--total dt {
+    font-size: var(--font-size-xl);
   }
 }
 </style>

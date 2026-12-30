@@ -41,7 +41,7 @@ const contactDetails = [
         <p class="brand__text">Elke maand een nieuwe herkomst aan je deur.</p>
       </section>
 
-      <section class="column" aria-labelledby="footer-follow-us">
+      <section class="column column--follow" aria-labelledby="footer-follow-us">
         <h2 id="footer-follow-us" class="column__title">Volg ons</h2>
         <ul class="list">
           <li v-for="link in socialLinks" :key="link.name">
@@ -50,27 +50,28 @@ const contactDetails = [
         </ul>
       </section>
 
-      <section class="column" aria-labelledby="footer-customer-service">
+      <section class="column column--service" aria-labelledby="footer-customer-service">
         <h2 id="footer-customer-service" class="column__title">Klantenservice</h2>
         <ul class="list">
           <li v-for="link in serviceLinks" :key="link.name">
             <a :href="link.href" target="_blank" rel="noopener noreferrer">{{ link.name }}</a>
           </li>
         </ul>
-        <ul class="badges">
-          <li v-for="badge in badges" :key="badge.name">
-            <a class="badge" :href="badge.href" target="_blank" rel="noopener noreferrer">
-              <span class="badge__label">
-                <span class="badge__dot" aria-hidden="true"></span>
-                Controlerapport
-              </span>
-              {{ badge.name }}
-            </a>
-          </li>
-        </ul>
       </section>
 
-      <section class="column" aria-labelledby="footer-contact">
+      <ul class="badges" aria-label="Controlerapporten">
+        <li v-for="badge in badges" :key="badge.name">
+          <a class="badge" :href="badge.href" target="_blank" rel="noopener noreferrer">
+            <span class="badge__label">
+              <span class="badge__dot" aria-hidden="true"></span>
+              Controlerapport
+            </span>
+            {{ badge.name }}
+          </a>
+        </li>
+      </ul>
+
+      <section class="column column--contact" aria-labelledby="footer-contact">
         <h2 id="footer-contact" class="column__title">Contact</h2>
         <dl class="contact">
           <div v-for="detail in contactDetails" :key="detail.label" class="contact__row">
@@ -233,10 +234,41 @@ const contactDetails = [
   min-height: var(--layout-touch-min);
 }
 
-/* Tablet: two columns */
+/* Tablet: links en keurmerken links, contact rechts */
 @media (min-width: 37.5rem) {
+  .app-footer {
+    padding-inline: var(--spacing-xl);
+  }
+
   .app-footer__inner {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+      'brand brand contact contact'
+      'follow service contact contact'
+      'badges badges contact contact';
+    grid-template-rows: auto auto 1fr;
+    gap: var(--spacing-lg) var(--spacing-xl);
+    align-items: start;
+  }
+
+  .column--brand {
+    grid-area: brand;
+  }
+
+  .column--follow {
+    grid-area: follow;
+  }
+
+  .column--service {
+    grid-area: service;
+  }
+
+  .badges {
+    grid-area: badges;
+  }
+
+  .column--contact {
+    grid-area: contact;
   }
 }
 
@@ -248,8 +280,12 @@ const contactDetails = [
 
   .app-footer__inner {
     grid-template-columns: repeat(4, auto);
+    grid-template-areas:
+      'brand follow service contact'
+      '. . badges contact';
+    grid-template-rows: auto 1fr;
     justify-content: space-between;
-    align-items: start;
+    row-gap: var(--spacing-sm);
   }
 
   .logo {
