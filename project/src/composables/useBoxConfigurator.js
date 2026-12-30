@@ -8,9 +8,11 @@ const MAX_QUANTITY = 10
 const LOW_STOCK_LIMIT = 100
 const ADDED_MESSAGE_MS = 2500
 const subscriptionsLink = { name: 'overview', query: { categorie: 'abonnementen' }, hash: '#shop' }
+const extrasLink = { name: 'overview', query: { categorie: 'extras' }, hash: '#shop' }
 
-// De keuzes van de box op de detailpagina: box, looptijd, maling, extra's, aantal en toevoegen.
-// De roostergraad wordt van buiten meegegeven omdat de galerij die ook volgt.
+// De keuzes op de detailpagina: bij een box de looptijd, maling, extra's, aantal en toevoegen,
+// bij een extra alleen het aantal en toevoegen.
+// De gekozen roostergraad wordt van buiten meegegeven.
 export default function useBoxConfigurator(roastId) {
   const route = useRoute()
   const router = useRouter()
@@ -27,27 +29,16 @@ export default function useBoxConfigurator(roastId) {
   const subscriptions = products.filter((product) => product.category === 'subscription')
   const extras = products.filter((product) => product.category === 'extra')
 
-  // De box staat in de url (/product/two); een extra als url kiest de eerste box
-  const planId = computed(() => {
-    const product = findProduct(route.params.id)
-    return product?.category === 'subscription' ? product.id : subscriptions[0].id
-  })
+  const product = computed(() => findProduct(route.params.id))
+  const isBox = computed(() => product.value.category === 'subscription')
+
+  // De box staat in de url (/product/two); bij een extra staat de eerste box klaar
+  const planId = computed(() => (isBox.value ? product.value.id : subscriptions[0].id))
   const plan = computed(() => findProduct(planId.value))
 
   const commitmentMonths = ref(commitments[0].months)
   const grind = ref(grinds.find((option) => option.value === 'Filter').value)
   const selectedExtras = ref([])
-
-  // Komt iemand via een extra binnen, dan staat die al aangevinkt
-  watch(
-    () => route.params.id,
-    (id) => {
-      if (extras.some((extra) => extra.id === id) && !selectedExtras.value.includes(id)) {
-        selectedExtras.value.push(id)
-      }
-    },
-    { immediate: true },
-  )
 
   const commitment = computed(() =>
     commitments.find((option) => option.months === commitmentMonths.value),
@@ -63,6 +54,7 @@ export default function useBoxConfigurator(roastId) {
 
   const quantity = ref(1)
   const monthlyTotal = computed(() => Math.round(monthlyPrice.value * quantity.value * 100) / 100)
+  const extraTotal = computed(() => Math.round(product.value.price * quantity.value * 100) / 100)
 
   const planOptions = computed(() =>
     subscriptions.map((subscription) => ({
@@ -101,7 +93,16 @@ export default function useBoxConfigurator(roastId) {
   const added = ref(false)
   let addedTimer = null
 
-  function addToCart() {
+  // Een andere pagina start met aantal 1 en zonder bevestiging
+  watch(
+    () => route.params.id,
+    () => {
+      quantity.value = 1
+      added.value = false
+    },
+  )
+
+  function addBox() {
     const { title, discountPercent } = commitment.value
     const commitmentText = discountPercent
       ? `Looptijd ${title}, ${discountPercent}% korting`
@@ -110,10 +111,18 @@ export default function useBoxConfigurator(roastId) {
     const boxLine = {
       ...plan.value,
       discountPercent: commitment.value.discountPercent,
-      images: [roast.value.image],
+      images: plan.value.images.slice(0, 1),
     }
     for (let count = 0; count < quantity.value; count++) add(boxLine, details)
     selectedExtras.value.forEach((id) => add(findProduct(id)))
+  }
+
+  function addToCart() {
+    if (isBox.value) {
+      addBox()
+    } else {
+      for (let count = 0; count < quantity.value; count++) add(product.value)
+    }
 
     added.value = true
     clearTimeout(addedTimer)
@@ -127,6 +136,9 @@ export default function useBoxConfigurator(roastId) {
   return {
     overviewLink,
     subscriptionsLink,
+    extrasLink,
+    product,
+    isBox,
     planId,
     commitmentMonths,
     grind,
@@ -135,6 +147,7 @@ export default function useBoxConfigurator(roastId) {
     MAX_QUANTITY,
     monthlyPrice,
     monthlyTotal,
+    extraTotal,
     planOptions,
     commitmentOptions,
     roastOptions,

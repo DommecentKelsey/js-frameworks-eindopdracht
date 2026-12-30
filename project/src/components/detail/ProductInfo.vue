@@ -1,5 +1,5 @@
 <script setup>
-import { toRef } from 'vue'
+import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import LabelPill from '../LabelPill.vue'
 import OptionPicker from '../OptionPicker.vue'
@@ -9,17 +9,16 @@ import useBoxConfigurator from '../../composables/useBoxConfigurator'
 import useProducts from '../../composables/useProducts'
 import { formatPrice } from '../../utils/format'
 
-const props = defineProps({
-  roastId: { type: String, required: true },
-})
+const { roasts, grinds, boxInfo, rating, reviewCount, inStock } = useProducts()
 
-const emit = defineEmits(['select-roast'])
-
-const { grinds, boxInfo, rating, reviewCount, inStock } = useProducts()
+const roastId = ref(roasts.find((roast) => roast.id === 'medium').id)
 
 const {
   overviewLink,
   subscriptionsLink,
+  extrasLink,
+  product,
+  isBox,
   planId,
   commitmentMonths,
   grind,
@@ -28,6 +27,7 @@ const {
   MAX_QUANTITY,
   monthlyPrice,
   monthlyTotal,
+  extraTotal,
   planOptions,
   commitmentOptions,
   roastOptions,
@@ -37,7 +37,18 @@ const {
   added,
   selectPlan,
   addToCart,
-} = useBoxConfigurator(toRef(props, 'roastId'))
+} = useBoxConfigurator(roastId)
+
+const originFacts = computed(() => {
+  const origin = product.value.origin
+  if (!origin) return []
+  return [
+    { label: 'Regio', value: origin.region },
+    { label: 'Hoogte', value: origin.altitude },
+    { label: 'Oogst', value: origin.harvest },
+    { label: 'Verwerking', value: origin.process },
+  ]
+})
 </script>
 
 <template>
@@ -45,62 +56,81 @@ const {
     <nav class="breadcrumb" aria-label="Kruimelpad">
       <ol class="breadcrumb__list">
         <li><RouterLink :to="overviewLink">Shop</RouterLink></li>
-        <li>
+        <li v-if="isBox">
           <RouterLink :to="subscriptionsLink">Abonnementen</RouterLink>
         </li>
-        <li aria-current="page">Roast Roulette Box</li>
+        <li v-else>
+          <RouterLink :to="extrasLink">Extra's</RouterLink>
+        </li>
+        <li aria-current="page">{{ isBox ? 'Roast Roulette Box' : product.name }}</li>
       </ol>
     </nav>
 
     <ul class="labels">
-      <li><LabelPill tone="success">Fair trade</LabelPill></li>
-      <li><LabelPill tone="accent">Verse roosting</LabelPill></li>
-      <li v-if="boxInfo.freeShipping"><LabelPill>Gratis verzending</LabelPill></li>
+      <template v-if="isBox">
+        <li><LabelPill tone="success">Fair trade</LabelPill></li>
+        <li><LabelPill tone="accent">Verse roosting</LabelPill></li>
+        <li v-if="boxInfo.freeShipping"><LabelPill>Gratis verzending</LabelPill></li>
+      </template>
+      <template v-else>
+        <li><LabelPill tone="accent">Extra</LabelPill></li>
+        <li><LabelPill>Eenmalig</LabelPill></li>
+      </template>
       <li v-if="inStock"><LabelPill tone="success">Op voorraad</LabelPill></li>
     </ul>
 
-    <h1 id="product-title" class="info__title">{{ boxInfo.name }}</h1>
-    <p class="info__tagline">{{ boxInfo.tagline }}</p>
-    <p class="info__reference">{{ boxInfo.reference }}</p>
-    <RatingStars :score="rating" :review-count="reviewCount" />
+    <h1 id="product-title" class="info__title">{{ isBox ? boxInfo.name : product.name }}</h1>
+    <template v-if="isBox">
+      <p class="info__tagline">{{ boxInfo.tagline }}</p>
+      <p class="info__reference">{{ boxInfo.reference }}</p>
+      <RatingStars :score="rating" :review-count="reviewCount" />
+    </template>
 
     <p class="price">
-      <span class="price__amount">{{ formatPrice(monthlyPrice) }}</span>
-      <span class="price__period">/ maand</span>
+      <span class="price__amount">{{ formatPrice(isBox ? monthlyPrice : product.price) }}</span>
+      <span class="price__period">{{ isBox ? '/ maand' : 'eenmalig' }}</span>
     </p>
-    <p class="info__description">{{ boxInfo.description }}</p>
+    <p class="info__description">{{ isBox ? boxInfo.description : product.description }}</p>
 
-    <OptionPicker
-      legend="Kies je box"
-      :options="planOptions"
-      :model-value="planId"
-      @update:model-value="selectPlan"
-    />
-    <OptionPicker v-model="commitmentMonths" legend="Looptijd" :options="commitmentOptions" />
-    <OptionPicker v-model="grind" legend="Maling" :options="grinds" />
-    <div class="roast-picker">
+    <section v-if="product.origin" class="origin" aria-labelledby="origin-title">
+      <h2 id="origin-title" class="origin__title">Herkomst</h2>
+      <dl class="origin__facts">
+        <div v-for="fact in originFacts" :key="fact.label" class="origin__fact">
+          <dt class="origin__label">{{ fact.label }}</dt>
+          <dd class="origin__value">{{ fact.value }}</dd>
+        </div>
+      </dl>
+      <p class="origin__story">{{ product.origin.story }}</p>
+    </section>
+
+    <template v-if="isBox">
       <OptionPicker
-        legend="Roostgraad"
-        :options="roastOptions"
-        :model-value="roastId"
-        @update:model-value="emit('select-roast', $event)"
+        legend="Kies je box"
+        :options="planOptions"
+        :model-value="planId"
+        @update:model-value="selectPlan"
       />
-      <p class="info__note">{{ stockText }}</p>
-      <p v-if="lowStockText" class="info__note info__note--low">Bijna op! {{ lowStockText }}</p>
-    </div>
-    <OptionPicker
-      v-model="selectedExtras"
-      legend="Extra's (optioneel)"
-      :options="extraOptions"
-      multiple
-    />
+      <OptionPicker v-model="commitmentMonths" legend="Looptijd" :options="commitmentOptions" />
+      <OptionPicker v-model="grind" legend="Maling" :options="grinds" />
+      <div class="roast-picker">
+        <OptionPicker v-model="roastId" legend="Roostgraad" :options="roastOptions" />
+        <p class="info__note">{{ stockText }}</p>
+        <p v-if="lowStockText" class="info__note info__note--low">Bijna op! {{ lowStockText }}</p>
+      </div>
+      <OptionPicker
+        v-model="selectedExtras"
+        legend="Extra's (optioneel)"
+        :options="extraOptions"
+        multiple
+      />
+    </template>
 
     <div class="action">
       <div class="action__summary">
         <QuantityStepper v-model="quantity" :max="MAX_QUANTITY" />
         <p class="action__total">
           <span class="action__total-label">Totaal</span>
-          {{ formatPrice(monthlyTotal) }} / maand
+          {{ isBox ? `${formatPrice(monthlyTotal)} / maand` : formatPrice(extraTotal) }}
         </p>
       </div>
       <button class="action__button" type="button" :disabled="!inStock" @click="addToCart">
@@ -111,6 +141,7 @@ const {
         <template v-else-if="added">
           Bekijk je <RouterLink :to="{ name: 'cart' }">winkelmandje</RouterLink>.
         </template>
+        <template v-else-if="!isBox">Eenmalige aankoop, zonder abonnement.</template>
         <template v-else>
           Volgende verzending: {{ boxInfo.nextShipDate }}
           <template v-if="boxInfo.freeShipping">
@@ -120,7 +151,7 @@ const {
       </p>
     </div>
 
-    <ul class="tags">
+    <ul v-if="isBox" class="tags">
       <li v-for="tag in boxInfo.tags" :key="tag" class="tag">#{{ tag }}</li>
     </ul>
   </div>
@@ -137,6 +168,7 @@ const {
 
 .info > fieldset,
 .info > .roast-picker,
+.info > .origin,
 .info > .action {
   width: 100%;
 }
@@ -209,6 +241,55 @@ const {
   margin: 0;
   font-size: var(--font-size-sm);
   line-height: var(--font-line-height-sm);
+  color: var(--color-text-secondary);
+}
+
+.origin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  width: 100%;
+}
+
+.origin__title {
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-primary);
+}
+
+.origin__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md);
+  margin: 0;
+}
+
+.origin__fact {
+  padding: var(--spacing-md);
+  background: var(--color-bg-subtle);
+  border-radius: var(--radius-md);
+}
+
+.origin__label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.origin__value {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-primary);
+}
+
+.origin__story {
+  margin: 0;
+  line-height: var(--font-line-height-lg);
   color: var(--color-text-secondary);
 }
 

@@ -1,5 +1,6 @@
 import { computed, ref, watch } from 'vue'
 import data from '../data/dommecent_kelsey.json'
+import useProducts from './useProducts'
 
 const STORAGE_KEY = 'roast-roulette-mandje'
 const MIN_QUANTITY = 1
@@ -15,11 +16,18 @@ function isValidLine(line) {
   )
 }
 
+const { findProduct } = useProducts()
+
+// De foto komt altijd van het huidige product, zo blijft een oud mandje werken na een nieuwe foto
+function withCurrentImage(line) {
+  return { ...line, image: findProduct(line.productId)?.images?.[0] ?? null }
+}
+
 // Kapotte of verouderde opslag geeft een leeg mandje
 function readStoredLines() {
   try {
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY))
-    return Array.isArray(stored) ? stored.filter(isValidLine) : []
+    return Array.isArray(stored) ? stored.filter(isValidLine).map(withCurrentImage) : []
   } catch {
     return []
   }
