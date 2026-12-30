@@ -116,7 +116,7 @@ const { firstPayment } = useCart()
 }
 
 /* Mobiel: foto en info bovenaan, aantal en prijs eronder */
-@media (max-width: 37.4375rem) {
+@media (max-width: 63.9375rem) {
   .cart-row {
     column-gap: var(--spacing-sm);
   }
@@ -131,7 +131,7 @@ const { firstPayment } = useCart()
   }
 }
 
-@media (min-width: 37.5rem) {
+@media (min-width: 64rem) {
   .cart-row {
     grid-template-columns: auto 1fr auto auto;
     gap: var(--spacing-lg);

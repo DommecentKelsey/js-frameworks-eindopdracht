@@ -22,7 +22,7 @@ defineProps({
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 12rem;
+  min-height: 9.375rem;
   overflow: hidden;
   background: var(--color-bg-inverse);
 }
@@ -66,28 +66,14 @@ defineProps({
 
 .hero__subtitle {
   margin: 0;
-  font-size: var(--font-size-md);
-  line-height: var(--font-line-height-md);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-sm);
   color: var(--color-brand-accent-soft);
 }
 
 @media (min-width: 37.5rem) {
-  .hero {
-    min-height: 15rem;
-  }
-
   .hero__text {
     padding-inline: var(--spacing-xl);
-  }
-
-  .hero__title {
-    font-size: var(--font-size-4xl);
-    line-height: var(--font-line-height-3xl);
-  }
-
-  .hero__subtitle {
-    font-size: var(--font-size-lg);
-    line-height: var(--font-line-height-lg);
   }
 }
 
@@ -98,6 +84,16 @@ defineProps({
 
   .hero__text {
     padding-inline: var(--spacing-3xl);
+  }
+
+  .hero__title {
+    font-size: var(--font-size-4xl);
+    line-height: var(--font-line-height-3xl);
+  }
+
+  .hero__subtitle {
+    font-size: var(--font-size-lg);
+    line-height: var(--font-line-height-lg);
   }
 }
 </style>

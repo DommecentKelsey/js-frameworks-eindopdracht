@@ -1078,20 +1078,21 @@ function pad(number) {
 .commitment__discount {
   margin: 0;
   font-family: var(--font-family-heading);
-  font-size: var(--font-size-2xl);
-  line-height: var(--font-line-height-xl);
+  font-size: var(--font-size-xl);
+  line-height: var(--font-line-height-lg);
   color: var(--color-brand-primary);
 }
 
 @media (min-width: 37.5rem) {
   .commitments__row {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
 @media (min-width: 64rem) {
-  .commitments__row {
-    grid-template-columns: repeat(4, 1fr);
+  .commitment__discount {
+    font-size: var(--font-size-2xl);
+    line-height: var(--font-line-height-xl);
   }
 }
 
@@ -1178,7 +1179,7 @@ function pad(number) {
   list-style: none;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 37.5rem) {
   .reviews__row {
     grid-template-columns: repeat(2, 1fr);
   }

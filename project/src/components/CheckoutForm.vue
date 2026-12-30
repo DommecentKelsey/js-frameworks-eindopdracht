@@ -167,7 +167,9 @@ async function handleSubmit() {
   .form {
     padding: var(--spacing-xl);
   }
+}
 
+@media (min-width: 64rem) {
   .form__row {
     grid-template-columns: 1fr 1fr;
   }

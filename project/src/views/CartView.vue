@@ -289,6 +289,13 @@ function placeOrder(customer) {
   .order {
     padding: var(--spacing-xl);
   }
+
+  .content {
+    grid-template-columns: minmax(0, 1fr) 21.25rem;
+    align-items: start;
+    gap: var(--spacing-lg);
+    padding-block: var(--spacing-xl);
+  }
 }
 
 @media (min-width: 64rem) {
