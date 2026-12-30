@@ -566,6 +566,7 @@ onBeforeUnmount(() => clearTimeout(addedTimer))
 /* Mobiel en tablet: aantal en totaal in een eigen blok boven de knop */
 .action__summary {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--spacing-md);
 }
@@ -575,9 +576,10 @@ onBeforeUnmount(() => clearTimeout(addedTimer))
   flex-direction: column;
   align-items: flex-end;
   margin: 0 0 0 auto;
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
   line-height: var(--font-line-height-lg);
+  white-space: nowrap;
   color: var(--color-brand-primary);
 }
 
