@@ -151,4 +151,17 @@ defineProps({
     font-size: var(--font-size-xl);
   }
 }
+
+/* Mobiel en tablet (onder 1024px): tekst gecentreerd */
+@media (max-width: 63.9375rem) {
+  .summary__title,
+  .summary__note {
+    text-align: center;
+  }
+
+  .summary__row--total {
+    align-items: center;
+    text-align: center;
+  }
+}
 </style>

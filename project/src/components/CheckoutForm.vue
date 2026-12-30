@@ -174,4 +174,11 @@ async function handleSubmit() {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Mobiel en tablet (onder 1024px): tekst gecentreerd */
+@media (max-width: 63.9375rem) {
+  .form__hint {
+    text-align: center;
+  }
+}
 </style>

@@ -14,7 +14,7 @@
 - [ ] 2.6 `ResultCount.vue` (prop `aantal`)
 
 ## 3. Overzichtspagina
-- [ ] 3.0 Foto's in `public/afbeeldingen/` zetten, met `alt`-tekst en vaste beeldverhouding
+- [x] 3.0 Foto's in `public/afbeeldingen/` zetten, met `alt`-tekst en vaste beeldverhouding
 - [ ] 3.1 Hero, productraster, looptijd en korting, unboxing, vertrouwen en reviews
 - [ ] 3.2 Filters en sortering gekoppeld aan de query
 - [ ] 3.3 Lege staat met knop "Wis filters"

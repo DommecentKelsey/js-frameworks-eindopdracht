@@ -566,6 +566,7 @@ onBeforeUnmount(() => clearTimeout(addedTimer))
 /* Mobiel en tablet: aantal en totaal in een eigen blok boven de knop */
 .action__summary {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--spacing-md);
 }
@@ -575,9 +576,10 @@ onBeforeUnmount(() => clearTimeout(addedTimer))
   flex-direction: column;
   align-items: flex-end;
   margin: 0 0 0 auto;
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
   line-height: var(--font-line-height-lg);
+  white-space: nowrap;
   color: var(--color-brand-primary);
 }
 
@@ -814,5 +816,24 @@ onBeforeUnmount(() => clearTimeout(addedTimer))
 
 .info {
   animation-delay: 150ms;
+}
+
+/* Mobiel en tablet (onder 1024px): tekst gecentreerd */
+@media (max-width: 63.9375rem) {
+  .info {
+    align-items: center;
+    text-align: center;
+  }
+
+  .breadcrumb__list,
+  .labels,
+  .price,
+  .tags {
+    justify-content: center;
+  }
+
+  .block__title {
+    text-align: center;
+  }
 }
 </style>

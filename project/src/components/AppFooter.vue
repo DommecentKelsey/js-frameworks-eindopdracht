@@ -307,4 +307,25 @@ const contactDetails = [
     min-height: 0;
   }
 }
+
+/* Mobiel (onder 600px): tekst gecentreerd, tablet blijft links */
+@media (max-width: 37.4375rem) {
+  .column,
+  .badge,
+  .contact__row {
+    align-items: center;
+    text-align: center;
+  }
+
+  .logo {
+    align-self: stretch;
+  }
+
+  .list a,
+  .badges,
+  .badge__label,
+  .contact__text a {
+    justify-content: center;
+  }
+}
 </style>

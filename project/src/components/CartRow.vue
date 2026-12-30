@@ -13,7 +13,7 @@ const { firstPayment } = useCart()
 </script>
 
 <template>
-  <article class="cart-row">
+  <article class="cart-row" :class="{ 'cart-row--plain': !item.image }">
     <div class="cart-row__photo">
       <img v-if="item.image" class="cart-row__image" :src="item.image" alt="" />
     </div>
@@ -128,6 +128,15 @@ const { firstPayment } = useCart()
   .cart-row__price {
     grid-column: 2;
     font-size: var(--font-size-lg);
+  }
+
+  /* Zonder foto (extra's) krijgt de info de volle breedte */
+  .cart-row--plain .cart-row__photo {
+    display: none;
+  }
+
+  .cart-row--plain .cart-row__info {
+    grid-column: 1 / -1;
   }
 }
 

@@ -148,8 +148,8 @@ function choose(value) {
   outline-offset: 2px;
 }
 
-/* Tablet: smalle kolom, dus twee gelijke kolommen en een oneven laatste keuze over de volle breedte */
-@media (min-width: 37.5rem) and (max-width: 63.9375rem) {
+/* Mobiel en tablet: smalle kolom, dus twee gelijke kolommen en een oneven laatste keuze over de volle breedte */
+@media (max-width: 63.9375rem) {
   .picker__options {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

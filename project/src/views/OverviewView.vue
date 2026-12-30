@@ -938,7 +938,7 @@ function pad(number) {
   flex-direction: column;
   gap: var(--spacing-md);
   margin-bottom: var(--spacing-lg);
-  padding: var(--spacing-lg);
+  padding: var(--spacing-md);
   background: var(--color-bg-subtle);
   border-radius: var(--radius-lg);
 }
@@ -971,6 +971,8 @@ function pad(number) {
 }
 
 .price-filter__slider {
+  flex: 1;
+  min-width: 0;
   width: 11.25rem;
   accent-color: var(--color-brand-accent);
 }
@@ -1038,6 +1040,7 @@ function pad(number) {
 
 .commitments__row {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--spacing-md);
   margin: 0;
   padding: 0;
@@ -1050,7 +1053,7 @@ function pad(number) {
   justify-content: center;
   gap: var(--spacing-xs);
   min-height: 7.5rem;
-  padding: var(--spacing-lg);
+  padding: var(--spacing-md);
   border-radius: var(--radius-lg);
 }
 
@@ -1182,6 +1185,92 @@ function pad(number) {
 @media (min-width: 37.5rem) {
   .reviews__row {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Mobiel (onder 600px) ---------- */
+
+@media (max-width: 37.4375rem) {
+  .hero__overlay {
+    background: color-mix(in srgb, var(--color-bg-page) 72%, transparent);
+  }
+
+  .hero__text {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero__title {
+    align-items: center;
+  }
+
+  .hero__buttons,
+  .hero__rating,
+  .hero .labels {
+    justify-content: center;
+  }
+
+  .section-title,
+  .section-title--large,
+  .section-title--medium {
+    font-size: calc(var(--font-size-3xl) * 0.8);
+    line-height: 1.125;
+  }
+}
+
+/* ---------- Mobiel en tablet (onder 1024px): alles gecentreerd ---------- */
+
+@media (max-width: 63.9375rem) {
+  .roasts__intro,
+  .split__text,
+  .empty {
+    align-items: center;
+    text-align: center;
+  }
+
+  .roast,
+  .shop__heading,
+  .commitments,
+  .reviews .section-title {
+    text-align: center;
+  }
+
+  .roast__footer {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-md);
+  }
+
+  .filters__row,
+  .filters__category,
+  .price-filter {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .commitment {
+    align-items: center;
+  }
+
+  .point {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+    text-align: center;
+  }
+
+  .point__dot {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 37.5rem) {
+  .filters {
+    padding: var(--spacing-lg);
+  }
+
+  .commitment {
+    padding: var(--spacing-lg);
   }
 }
 
