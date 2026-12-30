@@ -1,5 +1,6 @@
 <script setup>
 import QuantityStepper from './QuantityStepper.vue'
+import useCart from '../composables/useCart'
 import { formatPrice } from '../utils/format'
 
 defineProps({
@@ -7,6 +8,8 @@ defineProps({
 })
 
 const emit = defineEmits(['update-quantity', 'remove'])
+
+const { firstPayment } = useCart()
 </script>
 
 <template>
@@ -29,8 +32,8 @@ const emit = defineEmits(['update-quantity', 'remove'])
     />
 
     <p class="cart-row__price">
-      {{ formatPrice(item.price * item.quantity)
-      }}<template v-if="item.recurring"> / maand</template>
+      <span v-if="item.recurring" class="cart-row__price-label">Eerste maand</span>
+      {{ formatPrice(firstPayment(item)) }}
     </p>
   </article>
 </template>
@@ -100,6 +103,9 @@ const emit = defineEmits(['update-quantity', 'remove'])
 }
 
 .cart-row__price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
   margin: 0;
   justify-self: end;
   font-size: var(--font-size-xl);
@@ -111,12 +117,17 @@ const emit = defineEmits(['update-quantity', 'remove'])
 
 /* Mobiel: foto en info bovenaan, aantal en prijs eronder */
 @media (max-width: 37.4375rem) {
+  .cart-row {
+    column-gap: var(--spacing-sm);
+  }
+
   .cart-row > :nth-child(3) {
     grid-column: 1;
   }
 
   .cart-row__price {
     grid-column: 2;
+    font-size: var(--font-size-lg);
   }
 }
 

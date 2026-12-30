@@ -4,8 +4,6 @@ import { formatPrice } from '../utils/format'
 
 defineProps({
   subtotal: { type: Number, required: true },
-  discount: { type: Number, default: 0 },
-  discountLabel: { type: String, default: 'Korting' },
   shippingCost: { type: Number, default: 0 },
   total: { type: Number, required: true },
   note: { type: String, default: '' },
@@ -24,16 +22,12 @@ defineProps({
         <dt>Subtotaal</dt>
         <dd>{{ formatPrice(subtotal) }}</dd>
       </div>
-      <div v-if="discount > 0" class="summary__row">
-        <dt>{{ discountLabel }}</dt>
-        <dd>−{{ formatPrice(discount) }}</dd>
-      </div>
       <div class="summary__row">
         <dt>Verzending</dt>
         <dd>{{ shippingCost === 0 ? 'Gratis' : formatPrice(shippingCost) }}</dd>
       </div>
       <div class="summary__row summary__row--total">
-        <dt>Totaal vandaag</dt>
+        <dt>Nu te betalen (eerste maand)</dt>
         <dd>{{ formatPrice(total) }}</dd>
       </div>
     </dl>
@@ -91,7 +85,8 @@ defineProps({
 }
 
 .summary__row--total {
-  align-items: center;
+  flex-direction: column;
+  gap: var(--spacing-xs);
   padding-top: var(--spacing-md);
   border-top: var(--border-width-thin) solid var(--color-footer-bg);
 }

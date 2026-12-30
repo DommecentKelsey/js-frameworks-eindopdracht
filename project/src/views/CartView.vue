@@ -5,6 +5,7 @@ import CartRow from '../components/CartRow.vue'
 import CartSummary from '../components/CartSummary.vue'
 import CheckoutForm from '../components/CheckoutForm.vue'
 import LabelPill from '../components/LabelPill.vue'
+import PageHero from '../components/PageHero.vue'
 import useCart from '../composables/useCart'
 import useProducts from '../composables/useProducts'
 import { formatPrice } from '../utils/format'
@@ -15,7 +16,7 @@ const {
   lines,
   itemCount,
   subtotal,
-  discount,
+  firstPayment,
   shippingCost,
   total,
   monthlyTotal,
@@ -26,7 +27,8 @@ const {
 const { boxInfo } = useProducts()
 
 const errorCount = ref(0)
-const orderedName = ref('')
+// Bewaart de bestelling voor de bevestiging, want het mandje wordt na het bestellen geleegd
+const order = ref(null)
 
 const heroText = computed(() => {
   const items = `${itemCount.value} ${itemCount.value === 1 ? 'item' : 'items'}`
@@ -41,24 +43,43 @@ const note = computed(() =>
 )
 
 function placeOrder(customer) {
-  orderedName.value = customer.name
+  // Dubbel klikken plaatst maar één bestelling
+  if (order.value) return
+  order.value = {
+    name: customer.name,
+    email: customer.email,
+    lines: lines.value.map((line) => ({ ...line })),
+    shippingCost,
+    total: total.value,
+  }
   clear()
 }
 </script>
 
 <template>
   <div class="cart">
-    <section class="hero" aria-labelledby="cart-title">
-      <img class="hero__image" src="/afbeeldingen/bonen-band.jpg" alt="" />
-      <div class="hero__text container">
-        <h1 id="cart-title" class="hero__title">Je mandje</h1>
-        <p v-if="lines.length" class="hero__sub">{{ heroText }}</p>
-      </div>
-    </section>
+    <PageHero title="Je mandje" :subtitle="lines.length ? heroText : ''" title-id="cart-title" />
 
-    <section v-if="orderedName" class="empty container" role="status">
-      <h2 class="empty__title">Bedankt, {{ orderedName }}!</h2>
-      <p>Je bestelling is geplaatst. Je ontvangt een bevestiging per e-mail.</p>
+    <section v-if="order" class="confirmation container" role="status" aria-labelledby="order-done">
+      <h2 id="order-done" class="empty__title">Bedankt, {{ order.name }}!</h2>
+      <p>Je bestelling is geplaatst. We sturen een bevestiging naar {{ order.email }}.</p>
+      <ul class="confirmation__lines">
+        <li v-for="line in order.lines" :key="line.id" class="confirmation__line">
+          <span>
+            {{ line.quantity }} × {{ line.name }}
+            <small class="confirmation__details">{{ line.details }}</small>
+          </span>
+          <span>{{ formatPrice(firstPayment(line)) }}</span>
+        </li>
+        <li class="confirmation__line">
+          <span>Verzending</span>
+          <span>{{ order.shippingCost === 0 ? 'Gratis' : formatPrice(order.shippingCost) }}</span>
+        </li>
+        <li class="confirmation__line confirmation__line--total">
+          <span>Betaald (eerste maand)</span>
+          <span>{{ formatPrice(order.total) }}</span>
+        </li>
+      </ul>
       <RouterLink class="empty__link" :to="{ name: 'overview' }"
         >Terug naar het overzicht</RouterLink
       >
@@ -93,8 +114,6 @@ function placeOrder(customer) {
       <aside class="content__side">
         <CartSummary
           :subtotal="subtotal"
-          :discount="discount"
-          discount-label="Korting"
           :shipping-cost="shippingCost"
           :total="total"
           :note="note"
@@ -112,56 +131,6 @@ function placeOrder(customer) {
 </template>
 
 <style scoped>
-.hero {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 12rem;
-  overflow: hidden;
-  background: var(--color-bg-inverse);
-}
-
-.hero__image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--color-bg-inverse);
-  opacity: 0.62;
-}
-
-.hero__text {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
-  padding-block: var(--spacing-xl);
-}
-
-.hero__title {
-  margin: 0;
-  font-family: var(--font-family-heading);
-  font-size: var(--font-size-3xl);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--font-line-height-2xl);
-  color: var(--color-text-on-dark);
-}
-
-.hero__sub {
-  margin: 0;
-  font-size: var(--font-size-md);
-  line-height: var(--font-line-height-md);
-  color: var(--color-brand-accent-soft);
-}
-
 .container {
   width: 100%;
   max-width: var(--layout-content-max);
@@ -242,6 +211,50 @@ function placeOrder(customer) {
   gap: var(--spacing-sm);
 }
 
+.confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding-block: var(--spacing-3xl);
+  color: var(--color-text-primary);
+}
+
+.confirmation p {
+  margin: 0;
+}
+
+.confirmation__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  width: 100%;
+  max-width: 35rem;
+  margin: 0;
+  padding: var(--spacing-lg);
+  background: var(--color-bg-surface);
+  border-radius: var(--radius-lg);
+  list-style: none;
+}
+
+.confirmation__line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.confirmation__details {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.confirmation__line--total {
+  padding-top: var(--spacing-sm);
+  border-top: var(--border-width-thin) solid var(--color-border-default);
+  font-weight: var(--font-weight-bold);
+}
+
 .empty {
   display: flex;
   flex-direction: column;
@@ -271,15 +284,6 @@ function placeOrder(customer) {
 @media (min-width: 37.5rem) {
   .container {
     padding-inline: var(--spacing-xl);
-  }
-
-  .hero {
-    min-height: 15rem;
-  }
-
-  .hero__title {
-    font-size: var(--font-size-4xl);
-    line-height: var(--font-line-height-3xl, 1.1);
   }
 
   .order {

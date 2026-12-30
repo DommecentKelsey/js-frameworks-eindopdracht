@@ -40,6 +40,7 @@ function choose(value) {
           :name="groupName"
           :value="option.value"
           :checked="isSelected(option.value)"
+          :disabled="option.disabled"
           @change="choose(option.value)"
         />
         <span class="option__box">
@@ -76,8 +77,12 @@ function choose(value) {
 }
 
 .option {
-  display: block;
+  display: flex;
   cursor: pointer;
+}
+
+.option:has(:disabled) {
+  cursor: not-allowed;
 }
 
 /* Het echte radiovakje blijft bereikbaar voor toetsenbord en schermlezer */
@@ -92,14 +97,17 @@ function choose(value) {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: var(--spacing-xs);
+  box-sizing: border-box;
   min-height: var(--layout-touch-min);
+  max-inline-size: 9rem;
   padding: var(--spacing-sm) var(--spacing-md);
+  text-align: center;
   background: var(--color-bg-surface);
   border: var(--border-width-medium) solid var(--color-border-default);
   border-radius: var(--radius-md);
   font-family: var(--font-family-body);
-  white-space: nowrap;
 }
 
 .option__label {
@@ -128,6 +136,11 @@ function choose(value) {
 
 .option__input:checked + .option__box .option__sub {
   color: var(--color-brand-accent-soft);
+}
+
+.option__input:disabled + .option__box {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .option__input:focus-visible + .option__box {

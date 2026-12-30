@@ -74,7 +74,7 @@ const extras = box.extras.map((extra) => ({
   category: 'extra',
   images: [],
   initials: translate(extraInitials, extra.name.slice(0, 2).toUpperCase()),
-  details: 'Extra',
+  details: 'Extra · eenmalig',
 }))
 
 const products = [...subscriptions, ...extras]

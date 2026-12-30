@@ -6,6 +6,8 @@ import SortSelect from '../components/SortSelect.vue'
 import ResultCount from '../components/ResultCount.vue'
 import ProductCard from '../components/ProductCard.vue'
 import RatingStars from '../components/RatingStars.vue'
+import ReviewCard from '../components/ReviewCard.vue'
+import LabelPill from '../components/LabelPill.vue'
 import useProducts from '../composables/useProducts'
 import useCart from '../composables/useCart'
 import { formatPrice } from '../utils/format'
@@ -181,9 +183,9 @@ function pad(number) {
             <span v-if="inStock" class="hero__stock">· Op voorraad</span>
           </div>
           <ul class="labels">
-            <li class="label label--success">Fair trade</li>
-            <li v-if="shipping.cost === 0" class="label">
-              Gratis verzending in {{ shipping.days }} dagen
+            <li><LabelPill tone="success">Fair trade</LabelPill></li>
+            <li v-if="shipping.cost === 0">
+              <LabelPill>Gratis verzending in {{ shipping.days }} dagen</LabelPill>
             </li>
           </ul>
         </div>
@@ -444,15 +446,8 @@ function pad(number) {
       <div class="container">
         <h2 id="reviews-title" class="section-title section-title--medium">Wat abonnees zeggen</h2>
         <ul class="reviews__row">
-          <li
-            v-for="(review, index) in reviews"
-            :key="review.text"
-            v-reveal="index * 150"
-            class="review"
-          >
-            <RatingStars :score="review.score" :show-score="false" />
-            <blockquote class="review__quote">“{{ review.text }}”</blockquote>
-            <p class="review__user">{{ review.user }}</p>
+          <li v-for="(review, index) in reviews" :key="review.text" v-reveal="index * 150">
+            <ReviewCard :score="review.score" :text="review.text" :user="review.user" />
           </li>
         </ul>
       </div>
@@ -652,22 +647,6 @@ function pad(number) {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.label {
-  padding: var(--spacing-xs) var(--spacing-sm);
-  background: var(--color-bg-subtle);
-  border-radius: var(--radius-full);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--font-line-height-xs);
-  letter-spacing: 0.04em;
-  color: var(--color-text-primary);
-}
-
-.label--success {
-  background: var(--color-status-success-soft);
-  color: var(--color-status-success);
 }
 
 /* ---------- Roostergraden ---------- */
@@ -1197,32 +1176,6 @@ function pad(number) {
   margin: var(--spacing-xl) 0 0;
   padding: 0;
   list-style: none;
-}
-
-.review {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--spacing-md);
-  padding: var(--spacing-xl);
-  background: var(--color-bg-surface);
-  border-radius: var(--radius-lg);
-}
-
-.review__quote {
-  margin: 0;
-  font-family: var(--font-family-heading);
-  font-size: calc(var(--font-size-2xl) * 1.3);
-  line-height: 1.22;
-}
-
-.review__user {
-  margin: 0;
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--font-line-height-xs);
-  letter-spacing: 0.04em;
-  color: var(--color-text-secondary);
 }
 
 @media (min-width: 64rem) {

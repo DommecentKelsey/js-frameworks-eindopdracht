@@ -45,31 +45,34 @@ window.addEventListener('storage', (event) => {
   if (event.key === STORAGE_KEY) lines.value = readStoredLines()
 })
 
+// Afronden op centen voorkomt kommagetallen zoals 0,1 + 0,2 = 0,30000000000000004
+const toCents = (amount) => Math.round(amount * 100) / 100
+
 const shippingCost = data.coffeeSubscriptionBox.shipping.cost
 
 const itemCount = computed(() => lines.value.reduce((sum, line) => sum + line.quantity, 0))
+// Korting van één regel, in centen afgerond
+function lineDiscount(line) {
+  return Math.round(line.price * line.quantity * (line.discountPercent ?? 0)) / 100
+}
+
+// Wat een regel nu kost: de eerste maand met looptijdkorting, extra's eenmalig
+function firstPayment(line) {
+  return toCents(line.price * line.quantity - lineDiscount(line))
+}
+
 const subtotal = computed(() =>
-  lines.value.reduce((sum, line) => sum + line.price * line.quantity, 0),
+  toCents(lines.value.reduce((sum, line) => sum + firstPayment(line), 0)),
 )
-const discount = computed(() =>
-  lines.value.reduce(
-    (sum, line) => sum + Math.round(line.price * line.quantity * (line.discountPercent ?? 0)) / 100,
-    0,
-  ),
-)
-const total = computed(() => subtotal.value - discount.value + shippingCost)
+const total = computed(() => toCents(subtotal.value + shippingCost))
 
 // Wat een abonnement na de eerste maand per maand kost (extra's zijn eenmalig)
 const monthlyTotal = computed(() =>
-  lines.value
-    .filter((line) => line.recurring)
-    .reduce(
-      (sum, line) =>
-        sum +
-        line.price * line.quantity -
-        Math.round(line.price * line.quantity * (line.discountPercent ?? 0)) / 100,
-      0,
-    ),
+  toCents(
+    lines.value
+      .filter((line) => line.recurring)
+      .reduce((sum, line) => sum + line.price * line.quantity - lineDiscount(line), 0),
+  ),
 )
 
 function clampQuantity(quantity) {
@@ -116,7 +119,7 @@ export default function useCart() {
     lines,
     itemCount,
     subtotal,
-    discount,
+    firstPayment,
     shippingCost,
     total,
     monthlyTotal,

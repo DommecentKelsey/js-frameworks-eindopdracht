@@ -18,6 +18,13 @@ const ADDED_MESSAGE_MS = 2500
 
 const route = useRoute()
 const router = useRouter()
+
+// Kwam je van het overzicht? Dan open je het met dezelfde filters terug
+const previousPath = router.options.history.state.back
+const overviewLink =
+  typeof previousPath === 'string' && router.resolve(previousPath).name === 'overview'
+    ? previousPath
+    : { name: 'overview', hash: '#shop' }
 const {
   products,
   roasts,
@@ -89,7 +96,8 @@ const commitmentOptions = commitments.map((option) => ({
 const roastOptions = roasts.map((option) => ({
   value: option.id,
   label: option.name,
-  sub: option.notes,
+  sub: option.stock === 0 ? 'Uitverkocht' : option.notes,
+  disabled: option.stock === 0,
 }))
 const extraOptions = extras.map((extra) => ({
   value: extra.id,
@@ -97,6 +105,11 @@ const extraOptions = extras.map((extra) => ({
   sub: formatPrice(extra.price),
 }))
 
+const LOW_STOCK_LIMIT = 100
+const lowStockText = roasts
+  .filter((item) => item.stock > 0 && item.stock < LOW_STOCK_LIMIT)
+  .map((item) => `${item.name}: nog maar ${item.stock} zakken`)
+  .join(' · ')
 const stockText = `Voorraad: ${roasts.map((item) => `${item.name} ${item.stock} zakken`).join(' · ')}`
 
 function selectPlan(id) {
@@ -125,7 +138,9 @@ const added = ref(false)
 let addedTimer = null
 
 function addToCart() {
-  const details = [roast.value.name, grindLabel.value, commitment.value.title].join(' · ')
+  const { title, discountPercent } = commitment.value
+  const commitmentText = discountPercent ? `Looptijd ${title}, ${discountPercent}% korting` : title
+  const details = [roast.value.name, grindLabel.value, commitmentText].join(' · ')
   add(
     {
       ...plan.value,
@@ -172,7 +187,7 @@ onBeforeUnmount(() => clearTimeout(addedTimer))
       <div class="info">
         <nav class="breadcrumb" aria-label="Kruimelpad">
           <ol class="breadcrumb__list">
-            <li><RouterLink :to="{ name: 'overview', hash: '#shop' }">Shop</RouterLink></li>
+            <li><RouterLink :to="overviewLink">Shop</RouterLink></li>
             <li>
               <RouterLink :to="subscriptionsLink">Abonnementen</RouterLink>
             </li>
@@ -214,6 +229,7 @@ onBeforeUnmount(() => clearTimeout(addedTimer))
             @update:model-value="selectRoast"
           />
           <p class="info__note">{{ stockText }}</p>
+          <p v-if="lowStockText" class="info__note info__note--low">Bijna op! {{ lowStockText }}</p>
         </div>
         <OptionPicker
           v-model="selectedExtras"
@@ -523,6 +539,11 @@ onBeforeUnmount(() => clearTimeout(addedTimer))
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
+}
+
+.info__note--low {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-accent);
 }
 
 .action__button {
