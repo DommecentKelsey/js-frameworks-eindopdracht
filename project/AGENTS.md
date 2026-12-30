@@ -68,7 +68,7 @@ Figma-bestand: `MRHFU1OLjCbeftUrYxC6nR`. Volg dit design; verzin geen eigen stij
 - Foto's van de koffiezakken in `public/`.
 
 ## Componenten (plan, minstens 9)
-AppHeader, ThemeToggle, AppFooter, ProductCard, FilterBar, SortSelect, ResultCount, OptionPicker, RatingStars, PriceTag, QuantityStepper, CartRow, CartSummary, FormField, CheckoutForm, SpecCard. Minstens 3 met props en 2 met emits.
+AppHeader, ThemeToggle, AppFooter, ProductCard, FilterBar, SortSelect, ResultCount, OptionPicker, RatingStars, QuantityStepper, CartRow, CartSummary, FormField, CheckoutForm, SpecCard. Minstens 3 met props en 2 met emits.
 
 ## Werkwijze
 - Spec-driven met OpenSpec: eerst de spec in `openspec/`, dan pas de code. Specs leven in de repo, niet in de chat. Volg de specs.

@@ -1,0 +1,34 @@
+/* Gedeelde stijlen van de detailpagina en haar secties.
+   Alles staat onder .detail zodat andere pagina's niet beïnvloed worden. */
+.detail .container {
+  width: min(100% - 2 * var(--page-padding), var(--layout-content-max));
+  margin-inline: auto;
+}
+
+.detail .block__title {
+  margin: 0 0 var(--spacing-xl);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-line-height-2xl);
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 63.9375rem) {
+  .detail .block__title {
+    text-align: center;
+  }
+}
+
+.detail .reveal {
+  opacity: 0;
+  transform: translateY(var(--spacing-lg));
+  transition:
+    opacity var(--motion-duration) var(--motion-ease) var(--reveal-delay),
+    transform var(--motion-duration) var(--motion-ease) var(--reveal-delay);
+}
+
+.detail .reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}

@@ -10,5 +10,5 @@ Het overzicht toont de data duidelijk en laat de bezoeker filteren en sorteren, 
 - Filters in de query van de url.
 
 ## Impact
-- Nieuw: `src/composables/useProducts.js`, `src/utils/format.js`, `ProductCard.vue`, `FilterBar.vue`, `SortSelect.vue`, `ResultCount.vue`, `RatingStars.vue`, `PriceTag.vue`.
+- Nieuw: `src/composables/useProducts.js`, `src/utils/format.js`, `ProductCard.vue`, `FilterBar.vue`, `SortSelect.vue`, `ResultCount.vue`, `RatingStars.vue`.
 - Aangepast: `OverzichtView.vue`.
