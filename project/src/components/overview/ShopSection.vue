@@ -1,4 +1,5 @@
 <script setup>
+import { computed, ref, watch } from 'vue'
 import FilterBar from '../FilterBar.vue'
 import SortSelect from '../SortSelect.vue'
 import ResultCount from '../ResultCount.vue'
@@ -30,6 +31,21 @@ const {
   setMaxPrice,
   resetFilters,
 } = useProductFilters(props.products)
+
+// Eerst 6 kaarten, de rest komt na "Toon meer"
+const INITIAL_COUNT = 6
+const visibleCount = ref(INITIAL_COUNT)
+const visibleProducts = computed(() => filteredProducts.value.slice(0, visibleCount.value))
+const hasMore = computed(() => filteredProducts.value.length > visibleCount.value)
+
+function showAll() {
+  visibleCount.value = filteredProducts.value.length
+}
+
+// Een ander filter of andere sortering begint opnieuw met 6 kaarten
+watch([category, sort, maxPrice], () => {
+  visibleCount.value = INITIAL_COUNT
+})
 </script>
 
 <template>
@@ -71,7 +87,7 @@ const {
 
       <ul v-if="filteredProducts.length" class="grid">
         <li
-          v-for="(product, index) in filteredProducts"
+          v-for="(product, index) in visibleProducts"
           :key="product.id"
           v-reveal="(index % 3) * 100"
           class="grid__item"
@@ -87,6 +103,11 @@ const {
         <p class="empty__text">Geen producten gevonden voor deze filters.</p>
         <button class="button button--outline" type="button" @click="resetFilters">
           Wis filters
+        </button>
+      </div>
+      <div v-if="hasMore" class="more">
+        <button class="button button--outline" type="button" @click="showAll">
+          Toon alle {{ filteredProducts.length }} producten
         </button>
       </div>
       <p v-if="hasActiveFilters && filteredProducts.length" class="visually-hidden" role="status">
@@ -190,6 +211,12 @@ const {
   .grid {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--spacing-xl);
 }
 
 .empty {

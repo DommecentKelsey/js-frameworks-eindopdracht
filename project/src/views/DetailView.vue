@@ -1,5 +1,6 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import ProductGallery from '../components/detail/ProductGallery.vue'
 import ProductInfo from '../components/detail/ProductInfo.vue'
 import CardsBlock from '../components/detail/CardsBlock.vue'
@@ -8,26 +9,45 @@ import DetailReviews from '../components/detail/DetailReviews.vue'
 import useProducts from '../composables/useProducts'
 import '../styles/detail.css'
 
-const BOX_IMAGE = '/afbeeldingen/unboxing.jpg'
-const BOX_IMAGE_ALT = 'Open koffiebox met twee zakken koffie, proefkaartjes en koffiebonen'
+const route = useRoute()
+const router = useRouter()
+const { findProduct, bagPhotos, objectPhotos, specifications, highlightCards, reviews } =
+  useProducts()
 
-const { roasts, specifications, highlightCards, reviews } = useProducts()
+const product = computed(() => findProduct(route.params.id))
 
-const roastId = ref(roasts.find((roast) => roast.id === 'medium').id)
-
-// Eerst de boxfoto; kies je een roostergraad of een miniatuur, dan toont de grote foto die zak
-const showBag = ref(false)
-
-const mainImage = computed(() => {
-  const roast = roasts.find((option) => option.id === roastId.value)
-  return showBag.value
-    ? { src: roast.image, alt: `Zak ${roast.name.toLowerCase()} gerooste koffie` }
-    : { src: BOX_IMAGE, alt: BOX_IMAGE_ALT }
+// Een zak wisselt tussen de zakken, een voorwerp tussen de voorwerpen.
+// Bij een extra zijn dat de extra's zelf, bij de box ook de herkomsten.
+const photos = computed(() => {
+  const group = product.value.gallery === 'bags' ? bagPhotos : objectPhotos
+  return product.value.category === 'subscription'
+    ? group
+    : group.filter((photo) => photo.productId)
 })
 
-function selectRoast(id) {
-  roastId.value = id
-  showBag.value = true
+const photoId = ref(product.value.photo)
+watch(
+  () => product.value.photo,
+  (id) => {
+    photoId.value = id
+  },
+)
+
+const mainImage = computed(() => photos.value.find((photo) => photo.id === photoId.value))
+
+// Een extra kiezen opent de pagina van die extra, zodat titel, prijs en tekst meewisselen
+function selectPhoto(id) {
+  const { productId } = photos.value.find((photo) => photo.id === id)
+  if (productId) {
+    router.push({
+      name: 'product',
+      params: { id: productId },
+      query: route.query,
+      hash: route.hash,
+    })
+  } else {
+    photoId.value = id
+  }
 }
 </script>
 
@@ -36,12 +56,11 @@ function selectRoast(id) {
     <section class="product container" aria-labelledby="product-title">
       <ProductGallery
         :image="mainImage"
-        :is-bag="showBag"
-        :roasts="roasts"
-        :active-id="roastId"
-        @select-roast="selectRoast"
+        :photos="photos"
+        :active-id="photoId"
+        @select-photo="selectPhoto"
       />
-      <ProductInfo :roast-id="roastId" @select-roast="selectRoast" />
+      <ProductInfo />
     </section>
 
     <CardsBlock id="specs-title" title="Op de zak" :cards="specifications" />

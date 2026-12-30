@@ -1,4 +1,5 @@
 import data from '../data/dommecent_kelsey.json'
+import moreExtras from '../data/extra_producten.json'
 import {
   planLabels,
   planAudiences,
@@ -7,7 +8,7 @@ import {
   grindLabels,
   extraLabels,
   extraDescriptions,
-  extraInitials,
+  extraOrigins,
   commitmentLabels,
   highlightLabels,
   highlightCards,
@@ -27,14 +28,58 @@ const DEFAULT_GRIND = 'Filter'
 
 const IMAGE_PATH = '/afbeeldingen'
 
+// Bij elke roostgraad hoort een zak die erbij past: bloemig en citrus, karamel en noten, aards
+const roastBags = { Licht: 'ethiopia', Medium: 'brazil', Donker: 'sumatra' }
+
 function roastImage(roastName) {
-  return `${IMAGE_PATH}/zak-${translate(roastLabels, roastName).toLowerCase()}.png`
+  return `${IMAGE_PATH}/zak-${roastBags[translate(roastLabels, roastName)]}.jpg`
 }
 
+// Productfoto's in twee groepen: op de detailpagina wissel je tussen zakken of tussen voorwerpen
+function photoSrc(group, id) {
+  return `${IMAGE_PATH}/${group === 'bags' ? 'zak' : 'extra'}-${id}.jpg`
+}
+
+const bagPhotoList = [
+  { id: 'brazil', label: 'Brazil' },
+  { id: 'ethiopia', label: 'Ethiopia' },
+  { id: 'colombia', label: 'Colombia' },
+  { id: 'kenya', label: 'Kenya' },
+  { id: 'decaf', label: 'Decaf' },
+  { id: 'guatemala', label: 'Guatemala' },
+  { id: 'costa-rica', label: 'Costa Rica' },
+  { id: 'rwanda', label: 'Rwanda' },
+  { id: 'sumatra', label: 'Sumatra' },
+].map((photo) => ({
+  ...photo,
+  src: photoSrc('bags', photo.id),
+  alt: `Zak ${photo.label} koffie van Roast Roulette`,
+}))
+
+const objectPhotoList = [
+  { id: 'proefkaartjes-set', label: 'Proefkaartjes-set' },
+  { id: 'handmolen', label: 'Handmolen' },
+  { id: 'keramische-mok', label: 'Keramische mok' },
+  { id: 'zwanenhalsketel', label: 'Zwanenhalsketel' },
+].map((photo) => ({ ...photo, src: photoSrc('objects', photo.id), alt: photo.label }))
+
 const planImages = {
-  one: [roastImage('Medium')],
-  two: [roastImage('Medium'), roastImage('Light')],
-  four: [roastImage('Medium'), roastImage('Light'), roastImage('Dark'), roastImage('Light')],
+  one: [photoSrc('bags', 'brazil')],
+  two: [photoSrc('bags', 'brazil'), photoSrc('bags', 'ethiopia')],
+  four: ['brazil', 'ethiopia', 'colombia', 'kenya'].map((id) => photoSrc('bags', id)),
+}
+
+// Foto per extra: alleen extra's met een eigen foto komen in de shop
+const extraPhotos = {
+  'Tasting card set': { group: 'objects', photo: 'proefkaartjes-set' },
+  'Decaf swap': { group: 'bags', photo: 'decaf' },
+  'Hand grinder': { group: 'objects', photo: 'handmolen' },
+  'Ceramic mug': { group: 'objects', photo: 'keramische-mok' },
+  'Gooseneck kettle': { group: 'objects', photo: 'zwanenhalsketel' },
+  'Guatemala beans': { group: 'bags', photo: 'guatemala' },
+  'Costa Rica beans': { group: 'bags', photo: 'costa-rica' },
+  'Rwanda beans': { group: 'bags', photo: 'rwanda' },
+  'Sumatra beans': { group: 'bags', photo: 'sumatra' },
 }
 
 function slugify(text) {
@@ -62,22 +107,40 @@ const subscriptions = box.subscriptionPlans.map((plan) => ({
     .join(' · '),
   price: plan.pricePerMonth,
   category: 'subscription',
+  gallery: 'bags',
+  photo: 'brazil',
   images: planImages[plan.id] ?? [],
   details: subscriptionDetails(translate(roastLabels, DEFAULT_ROAST)),
 }))
 
-const extras = box.extras.map((extra) => ({
-  id: slugify(extra.name),
-  name: translate(extraLabels, extra.name),
-  description: translate(extraDescriptions, extra.name),
-  price: extra.price,
-  category: 'extra',
-  images: [],
-  initials: translate(extraInitials, extra.name.slice(0, 2).toUpperCase()),
-  details: 'Extra · eenmalig',
-}))
+// Extra's uit de opgegeven data, aangevuld met eigen extra's in dezelfde structuur
+const extras = [...box.extras, ...moreExtras.extras]
+  .filter((extra) => extraPhotos[extra.name])
+  .map((extra) => ({
+    id: slugify(extra.name),
+    name: translate(extraLabels, extra.name),
+    description: translate(extraDescriptions, extra.name),
+    origin: extraOrigins[extra.name] ?? null,
+    price: extra.price,
+    category: 'extra',
+    gallery: extraPhotos[extra.name].group,
+    photo: extraPhotos[extra.name].photo,
+    images: [photoSrc(extraPhotos[extra.name].group, extraPhotos[extra.name].photo)],
+    details: 'Extra · eenmalig',
+  }))
 
 const products = [...subscriptions, ...extras]
+
+// Een foto van een extra opent die extra; de herkomsten van de box zijn alleen een foto
+function linkPhotos(photos, group) {
+  return photos.map((photo) => ({
+    ...photo,
+    productId: extras.find((extra) => extra.gallery === group && extra.photo === photo.id)?.id,
+  }))
+}
+
+const bagPhotos = linkPhotos(bagPhotoList, 'bags')
+const objectPhotos = linkPhotos(objectPhotoList, 'objects')
 
 const roasts = box.roastProfiles.map((roast) => ({
   id: slugify(roast.name),
@@ -184,6 +247,8 @@ function findProduct(id) {
 export default function useProducts() {
   return {
     products,
+    bagPhotos,
+    objectPhotos,
     roasts,
     commitments,
     grinds,

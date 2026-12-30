@@ -10,7 +10,9 @@ const props = defineProps({
 const emit = defineEmits(['add-to-cart'])
 
 function imageAlt(index) {
-  return `${props.product.name}: koffiezak ${index + 1}`
+  return props.product.category === 'extra'
+    ? props.product.name
+    : `${props.product.name}: koffiezak ${index + 1}`
 }
 </script>
 
@@ -26,7 +28,6 @@ function imageAlt(index) {
           <img class="bags__image" :src="src" :alt="imageAlt(index)" loading="lazy" />
         </li>
       </ul>
-      <span v-else class="card__initials" aria-hidden="true">{{ product.initials }}</span>
     </div>
 
     <div class="card__content">
@@ -108,20 +109,6 @@ function imageAlt(index) {
   height: 100%;
   object-fit: contain;
   border-radius: var(--radius-sm);
-}
-
-.card__initials {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 5.25rem;
-  height: 5.25rem;
-  background: var(--color-bg-surface);
-  border-radius: var(--radius-full);
-  font-family: var(--font-family-heading);
-  font-size: var(--font-size-2xl);
-  line-height: var(--font-line-height-xl);
-  color: var(--color-brand-primary);
 }
 
 /* Content */

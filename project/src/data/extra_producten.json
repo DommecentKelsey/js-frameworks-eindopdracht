@@ -1,0 +1,11 @@
+{
+  "extras": [
+    { "name": "Hand grinder", "price": 39 },
+    { "name": "Ceramic mug", "price": 14 },
+    { "name": "Gooseneck kettle", "price": 44 },
+    { "name": "Guatemala beans", "price": 12 },
+    { "name": "Costa Rica beans", "price": 13 },
+    { "name": "Rwanda beans", "price": 14 },
+    { "name": "Sumatra beans", "price": 12 }
+  ]
+}
