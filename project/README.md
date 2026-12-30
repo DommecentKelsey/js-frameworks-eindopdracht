@@ -52,3 +52,7 @@ Wat goed werkte: het scheelt veel tijd, bijvoorbeeld bij het responsive maken en
 Ik heb zelf alles getest in de browser: mobile, tablet en desktop, het formulier en de checkout, de animaties en de dark mode, die overal gelijk moest zijn aan de light versie. Ik kan zonder AI uitleggen hoe de filters de url gebruiken, hoe de validatie van het formulier werkt, het verschil tussen props en emits en hoe routing met parameters werkt.
 
 Ik heb geleerd dat je met AI best kleine, duidelijke prompts gebruikt en dat je het resultaat altijd zelf moet nakijken. Een volgende keer maak ik sneller kleinere commits en omschrijf ik de opdracht meteen duidelijker, zodat er minder moet worden teruggedraaid.
+
+## Figma File
+
+https://www.figma.com/design/MRHFU1OLjCbeftUrYxC6nR/js-frameworks-eindopdracht?node-id=0-1&t=BEoApVxZb00sZsE3-1 
